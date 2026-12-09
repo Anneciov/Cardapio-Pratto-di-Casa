@@ -1187,9 +1187,9 @@ function enviarPedido() {
   // PIX: o "Enviar pedido" já abre o WhatsApp (com o nº do pedido) para mandar o comprovante; a tela "Pedido enviado" fica esperando a volta
   const eraPix = !!PED.pixOk; let waAberto = false;
   if (eraPix) { payload.ref = 'S-' + Array.from(crypto.getRandomValues(new Uint8Array(6))).map(x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
-    const u = linkWA(comRef(payload.ref)); if (u !== '#') { const w = window.open(u, '_blank'); if (w) { try { w.opener = null; } catch (_) {} waAberto = true; } } }
+  }
   const fim = () => { delete bt.dataset.enviando; bt.classList.remove('enviando'); PED.pixOk = false; const bp = document.querySelector('#ped-ok [data-pixenviar]'); if (bp) { bp.disabled = false; bp.textContent = 'Enviar pedido'; } atualizarTotal(); };
-  fetch(PEDIDO_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+  fetch(PEDIDO_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
     .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok, j })))
     .then(({ ok, j }) => {
       if (!ok || !j.ok) { fim(); return erroPedido((j.error || 'Não foi possível registrar o pedido pelo site.') + (waAberto ? ' Sua mensagem já foi para o WhatsApp.' : ' Tente de novo.'), ''); }
@@ -1216,7 +1216,7 @@ function mostrarOk(ref, urlWa, pix, total) {
   const el = document.getElementById('ped-ok');
   el.innerHTML = `<div class="ok-cx"><div class="ok-ico">${ICO_OK}</div><h3>Pedido enviado!</h3><p class="ok-ref">Nº <b>${esc(ref)}</b></p>
     <p>Seu pedido já chegou no Pratto di Casa. Total: <b>${reais(total)}</b>.</p>
-    ${pix ? `<div class="ok-aviso" role="note"><b>Atenção:</b> mande o <b>comprovante do PIX</b> no WhatsApp para confirmar o pedido.<a href="${esc(linkWAvazio())}" target="_blank" rel="noopener">Abrir WhatsApp →</a></div>`
+    ${pix ? `<div class="ok-aviso" role="note"><b>Atenção:</b> mande o <b>comprovante do PIX</b> no WhatsApp para confirmar o pedido.<a class="ok-wa" href="${esc(urlWa)}" target="_blank" rel="noopener">Abrir WhatsApp com o pedido →</a></div>`
       : `<a class="ok-link" href="${esc(linkWAvazio())}" target="_blank" rel="noopener">Falar com o restaurante no WhatsApp (opcional)</a>`}
     <button type="button" class="ok-fechar" data-fechar>Fechar</button></div>`;
   el.hidden = false; el.scrollTop = 0;
