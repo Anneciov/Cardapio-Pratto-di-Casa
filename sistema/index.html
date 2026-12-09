@@ -6748,6 +6748,7 @@ class Component extends DCLogic {
     const COR={dinheiro:'#3f9d6b',pix:'#14b8a6',debito:'#5b8def',credito:'#8b5cf6',vr:'#d0892b',crediario:'#e0703a'};
     const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'], hoje=this.todayISO();
     let ym=ym0||hoje.slice(0,7), P=[], L=[], selF='', carregando=true;
+    const pas=(o)=>/passado para a conta do funcion/i.test(o.obs||'');
     const funcs=()=>(this.state.clients||[]).filter(c=>c.type==='Funcionario'&&c.company===e.name);
     const emp=()=>(this.state.clients||[]).find(c=>c.id===e.id)||e;
     const fimDe=(m)=>{ const [y,mm]=m.split('-').map(Number); return m+'-'+String(new Date(Date.UTC(y,mm,0)).getUTCDate()).padStart(2,'0'); };
@@ -6758,20 +6759,20 @@ class Component extends DCLogic {
       const ou='empresa_id.eq.'+e.id+(ids.length?',cliente_id.in.('+ids.join(',')+')':'');
       const [p,l]=await Promise.all([
         sb.from('rest_pedidos').select('id,numero_ref,data,created_at,total,forma_pagamento,status,origem,observacoes,cliente_id,empresa_id,nome_cliente,telefone_contato,rest_pedido_itens(descricao,quantidade)').or(ou).gte('data',ini).lte('data',fim).order('created_at',{ascending:false}).limit(3000),
-        sb.from('rest_crediario_lancamentos').select('tipo,valor').eq('empresa_id',e.id).gte('data',ini).lte('data',fim).limit(5000) ]);
+        sb.from('rest_crediario_lancamentos').select('tipo,valor,descricao').eq('empresa_id',e.id).gte('data',ini).lte('data',fim).limit(5000) ]);
       if(p.error) throw p.error;
       P=(p.data||[]).map(o=>({ id:o.id, ref:String(o.numero_ref||'').replace(/^#/,''), data:o.data, ts:o.created_at||'', total:Number(o.total)||0, forma:o.forma_pagamento, status:o.status, origem:o.origem, obs:o.observacoes||'', cli:o.cliente_id, emp:o.empresa_id, nome:o.nome_cliente||'', tel:o.telefone_contato||'', itens:(o.rest_pedido_itens||[]).map(i=>i.quantidade+'x '+i.descricao).join(', ') }));
-      L=(l.data||[]).map(x=>({ tipo:x.tipo, v:Number(x.valor)||0 })); };
+      L=(l.data||[]).map(x=>({ tipo:x.tipo, v:Number(x.valor)||0, d:x.descricao||'' })); };
     const fundo=document.createElement('div'); fundo.className='mvd-fundo'; fundo.id='pdc-emd';
     fundo.innerHTML='<div class="mvd" role="dialog" aria-modal="true" aria-labelledby="emd-t" style="--c:#54acbf;width:min(1120px,100%)"><div class="mvd-cab" data-k="cab"></div><div data-k="kpis"></div><div class="mvd-corpo" data-k="corpo"><div class="mvd-load"><i></i>Carregando…</div></div>'+
       '<div class="mvd-rod"><button type="button" class="mvd-b" data-a="func">'+ico(I.add,15)+'Registrar funcionário</button><button type="button" class="mvd-b" data-a="extrato">'+ico(I.doc,15)+'Extrato da empresa</button><button type="button" class="mvd-b mvd-b1" data-a="fechar">Fechar</button></div></div>';
     const q=(x)=>fundo.querySelector(x);
     const desenha=()=>{ const E0=emp(), F=funcs(), nomeMes=MES[parseInt(ym.slice(5,7),10)-1]+' de '+ym.slice(0,4);
       const ok0=P.filter(o=>o.status!=='cancelado'&&o.status!=='recusado'); let ok=ok0, tot=0, conta=0;
-      const pago=L.filter(x=>x.tipo==='pagamento'||x.tipo==='fatura_fechada').reduce((a,x)=>a+x.v,0);
+      const pago=L.filter(x=>(x.tipo==='pagamento'||x.tipo==='fatura_fechada')&&!/passado para a conta do funcion/i.test(x.d||'')).reduce((a,x)=>a+x.v,0);
       const dig=(x)=>String(x||'').replace(/\D/g,'').slice(-8), nrm=(x)=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
       const dono=(o)=>{ if(o.cli&&F.some(f=>f.id===o.cli)) return o.cli; if(o.cli) return null; const f=F.find(f=>(dig(f.phone).length===8&&dig(f.phone)===dig(o.tel))||(nrm(f.name)&&nrm(f.name)===nrm(o.nome))); return f?f.id:null; };
-      ok=ok0.filter(o=>dono(o)||o.cli); tot=ok.reduce((a,o)=>a+o.total,0); conta=ok.filter(o=>o.forma==='crediario').reduce((a,o)=>a+o.total,0); // só entra na empresa quem é funcionário cadastrado (ou cliente já na conta); pedido de quem não tem cadastro não vem para cá
+      ok=ok0.filter(o=>dono(o)||o.cli); tot=ok.reduce((a,o)=>a+o.total,0); conta=ok.filter(o=>o.forma==='crediario'&&!pas(o)).reduce((a,o)=>a+o.total,0); // só entra na empresa quem é funcionário cadastrado (ou cliente já na conta); pedido de quem não tem cadastro não vem para cá
       const porF=(id)=>ok.filter(o=>dono(o)===id), semF=ok.filter(o=>!dono(o));
       const ign=(()=>{ try{ return (JSON.parse(localStorage.getItem('pdc_emp_ignorar')||'{}')[e.id])||[]; }catch(x){ return []; } })();
       const grupos={}; semF.filter(o=>!o.cli).forEach(o=>{ const kk=nrm(o.nome); if(!kk||ign.includes(kk)) return; const g0=grupos[kk]||(grupos[kk]={k:kk,nome:String(o.nome).trim(),tel:'',L:[]}); g0.L.push(o); if(!g0.tel&&o.tel) g0.tel=o.tel; });
@@ -6790,7 +6791,7 @@ class Component extends DCLogic {
       const vis=selF==='__sem'?semNome:(selF==='__out'?outrosCli:(selF.indexOf('__n:')===0?((grupos[selF.slice(4)]||{}).L||[]):(selF?porF(selF):ok)));
       const nomeDe=(o)=>{ const d=dono(o), f=d&&F.find(x=>x.id===d); return f?f.name:(o.nome||(o.cli?this.clientName(o.cli):E0.name)); };
       const lp=(o)=>{ const cor=COR[o.forma]||'#8a94a6', d=String(o.data||''), hr=o.ts?new Date(o.ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
-        return '<div class="mvd-h" style="cursor:default"><small>'+d.slice(8,10)+'/'+d.slice(5,7)+'<i>'+E(hr)+(o.ref?' · #'+E(o.ref):'')+'</i></small><div><em style="color:'+cor+'">'+E(this.payLabel(o.forma))+'</em>'+E(nomeDe(o))+'<span class="dia-sub" style="display:block;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+E(o.itens||'—')+'</span></div><b style="color:'+cor+'">'+R(o.total)+'</b></div>'; };
+        return '<div class="mvd-h" style="cursor:default"><small>'+d.slice(8,10)+'/'+d.slice(5,7)+'<i>'+E(hr)+(o.ref?' · #'+E(o.ref):'')+'</i></small><div><em style="color:'+cor+'">'+E(this.payLabel(o.forma))+'</em>'+E(nomeDe(o))+'<span class="dia-sub" style="display:block;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+E(o.itens||'—')+'</span>'+(o.forma==='crediario'&&o.cli&&F.some(f=>f.id===o.cli)?(pas(o)?'<span class="emd-tag" style="color:#8a94a6;margin:3px 0 0">na conta do funcionário</span>':'<button type="button" data-pf="'+E(o.id||'')+'" style="margin-top:4px;min-height:26px;padding:0 9px;border-radius:8px;border:1px solid rgba(224,112,58,.5);background:none;color:#e0703a;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer">Passar para o funcionário</button>'):'')+'</div><b style="color:'+cor+'">'+R(o.total)+'</b></div>'; };
       const tituloP=selF==='__sem'?'Pedidos em nome da empresa':(selF==='__out'?'Pedidos de outros clientes':(selF.indexOf('__n:')===0?'Pedidos de '+((grupos[selF.slice(4)]||{}).nome||''):(selF?'Pedidos de '+(F.find(f=>f.id===selF)||{}).name:'Pedidos do mês')));
       q('[data-k=corpo]').innerHTML='<div class="mvd-col"><section class="mvd-sec"><h3>'+ico(I.users,14)+'Funcionários<em>gasto no mês</em></h3>'+
           (F.length?F.slice().sort((a,b)=>porF(b.id).reduce((x,o)=>x+o.total,0)-porF(a.id).reduce((x,o)=>x+o.total,0)).map(linhaF).join(''):'<div class="emd-vz">Nenhum funcionário registrado. Use "Registrar funcionário" aqui embaixo.</div>')+
@@ -6812,11 +6813,22 @@ class Component extends DCLogic {
         await this.logCrediario(f.id,E0.id,'debito',v,'Saldo de '+f.name+' passado para a empresa');
         await this.loadClientesEmpresas(); if(this.loadCrediarioHistory) this.loadCrediarioHistory(); this.showToast('Saldo de '+f.name+' passado para '+E0.name+'.'); desenha(); }
       catch(x){ this.showToast('Não deu: '+(x.message||x)); } };
+    const passarPedido=async(id)=>{ const o=P.find(x=>String(x.id)===String(id)), E0=emp(); if(!o||pas(o)) return; const f=funcs().find(x=>x.id===o.cli); if(!f) return; const v=Math.round(o.total*100)/100;
+      const ok=await this._dlg({ titulo:'Passar pedido para o funcionário?', texto:'Pedido #'+(o.ref||'')+' de '+f.name+' · '+R(v)+'\nO valor sai da conta de '+E0.name+' e vai para a conta do próprio funcionário ('+f.name+'). Fica registrado no extrato dos dois.', botao:'Passar '+R(v) }); if(!ok) return;
+      const marca='Passado para a conta do funcionário', obs=[String(o.obs||'').trim(),marca].filter(Boolean).join(' · ');
+      if(this._demo){ o.obs=obs; this.setState(s=>({ clients:(s.clients||[]).map(c=>c.id===f.id?{...c,balance:(c.balance||0)+v}:(c.id===E0.id?{...c,balance:Math.max(0,(c.balance||0)-v)}:c)) })); this.showToast('Pedido passado para a conta de '+f.name+'.'); desenha(); return; }
+      try{ const { data:up, error } = await sb.from('rest_pedidos').update({ observacoes:obs }).eq('id',o.id).select('id'); if(error) throw error; if(!up||!up.length) throw new Error('não foi possível atualizar o pedido');
+        o.obs=obs; await this.addClientBalance(E0.id,-v); await this.addClientBalance(f.id,v);
+        await this.logCrediario(null,E0.id,'fatura_fechada',v,'Pedido #'+(o.ref||'')+' passado para a conta do funcionário '+f.name);
+        await this.logCrediario(f.id,null,'debito',v,'Pedido #'+(o.ref||'')+' passado da empresa '+E0.name+' para a conta dele');
+        await this.loadClientesEmpresas(); if(this.loadCrediarioHistory) this.loadCrediarioHistory(); this.showToast('Pedido passado para a conta de '+f.name+'.'); desenha(); }
+      catch(x){ this.showToast('Não deu: '+(x.message||x)); } };
     const sai=()=>{ document.removeEventListener('keydown',tecla,true); fundo.remove(); };
     const tecla=(ev)=>{ if(document.getElementById('pdc-dlg')||document.getElementById('pdc-ficha')) return; if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); sai(); return; }
       if((ev.key==='Enter'||ev.key===' ')&&ev.target&&ev.target.classList&&ev.target.classList.contains('emd-f')){ ev.preventDefault(); ev.target.click(); } };
     const tirar=async(id)=>{ const f=funcs().find(x=>x.id===id); if(!f) return; await this.excluirCliente(f); setTimeout(()=>{ if(document.body.contains(fundo)) desenha(); },900); };
     fundo.addEventListener('click',(ev)=>{ const tr=ev.target.closest('[data-tr]'); if(tr){ ev.stopPropagation(); transferir(tr.dataset.tr); return; }
+      const pf=ev.target.closest('[data-pf]'); if(pf){ ev.stopPropagation(); passarPedido(pf.dataset.pf); return; }
       const rm=ev.target.closest('[data-rm]'); if(rm){ ev.stopPropagation(); tirar(rm.dataset.rm); return; }
       const ig=ev.target.closest('[data-ign],[data-design]'); if(ig){ ev.stopPropagation(); let m={}; try{ m=JSON.parse(localStorage.getItem('pdc_emp_ignorar')||'{}')||{}; }catch(x){}
         if(ig.dataset.design) delete m[e.id]; else m[e.id]=[...new Set([...(m[e.id]||[]),ig.dataset.ign])];
