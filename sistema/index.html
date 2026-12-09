@@ -8759,7 +8759,7 @@ class Component extends DCLogic {
     const cli=(ped&&ped.rest_clientes)||{}; let tel=String((ped&&ped.telefone_contato)||cli.telefone||'').replace(/\D/g,'');
     if(!ped||ped.status==='entregue'||tel.length<10){ if(w) w.close(); return; } if(tel.length<=11) tel='55'+tel;
     const nome=String(ped.nome_cliente||cli.nome||'').trim().split(/\s+/)[0];
-    const url='https://wa.me/'+tel+'?text='+encodeURIComponent('Olá'+(nome?', '+nome:'')+'! Já estamos preparando seu pedido. Agradecemos a preferência! 🍽️');
+    const url='https://wa.me/'+tel+'?text='+encodeURIComponent('Olá'+(nome?', '+nome:'')+'! Já estamos preparando seu pedido. Agradecemos a preferência! 😊');
     if(w){ try{ w.opener=null; }catch(x){} w.location.href=url; } else this.showToast('O navegador bloqueou a janela do WhatsApp. Permita pop-ups para este site.'); };
 
   /* ================= ENTREGAS ================= */
