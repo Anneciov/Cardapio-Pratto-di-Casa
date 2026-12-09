@@ -2869,7 +2869,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       <sc-if value="{{ showFull }}" hint-placeholder-val="{{ true }}">
         <div style="line-height:1.15;flex:1;min-width:0;overflow:hidden">
           <div style="color:#fff;font-family:'Instrument Serif',serif;font-size:18px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pratto di Casa</div>
-          <div style="font-size:10px;color:#82786d;letter-spacing:.03em;text-transform:uppercase;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Comida caseira · Cajamar</div>
+          <div style="font-size:10px;color:#82786d;letter-spacing:.03em;text-transform:uppercase;margin-top:3px;line-height:1.25;white-space:normal;overflow-wrap:anywhere">Comida caseira · Cajamar</div>
         </div>
       </sc-if>
       <button onclick="{{ toggleCollapse }}" title="Recolher / abrir menu" style="{{ collapseBtnStyle }}"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ collapseIcon }}"></path></svg></button>
@@ -9159,7 +9159,8 @@ class Component extends DCLogic {
     const debtorCount = s.clients.filter(c=>c.balance>0).length;
     const activePacotes = s.pacotes.filter(p=>p.used<p.meals).length;
     const waNaoLidas=(s.waMsgs||[]).filter(m=>m.direcao==='entrada'&&!m.lida).length;
-    const badgeFor=(id)=> id==='whatsapp'?(waNaoLidas||null):id==='cozinha'&&(s.waEmAndamento||[]).filter(p=>!p.pronto).length?(s.waEmAndamento||[]).filter(p=>!p.pronto).length:(id==='pedidos'&&openOrders?openOrders:(id==='crediario'&&debtorCount?debtorCount:(id==='entregas'&&pendingDel.length?pendingDel.length:(id==='empresas'&&activePacotes?activePacotes:null))));
+    const cozWa0=(s.waEmAndamento||[]).filter(p=>!p.pronto), cozN=cozWa0.length+(s.orders||[]).filter(o=>o.prepIni&&!o.pronto&&(Date.now()-new Date(o.prepIni).getTime())<432e5&&!cozWa0.some(w=>w.id===o.dbId)).length;
+    const badgeFor=(id)=> id==='whatsapp'?(waNaoLidas||null):id==='cozinha'&&cozN?cozN:(id==='pedidos'&&openOrders?openOrders:(id==='crediario'&&debtorCount?debtorCount:(id==='entregas'&&pendingDel.length?pendingDel.length:(id==='empresas'&&activePacotes?activePacotes:null))));
     const mkLeaf=(id,child)=>{ const active=s.view===id; return {id,label:leafLabel[id],iconPath:IC[id],iconCor:id==='whatsapp'?'color:#25D366':(child?'width:16px;height:16px;opacity:.85':''),showIcon:true,isGroup:false,chevronPath:'',badge:badgeFor(id),
       onClick:()=>this.setState({view:id}),
       style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':(child?'8px 14px 8px 32px':'10px 14px'))+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:'+(child?'13.5px':'14px')+';font-weight:'+(active?'600':'500')+';color:'+(active?'#fff':'#b3d6de')+';background:'+(active?'linear-gradient(120deg,#26658C,#2f7a9e);box-shadow:inset 3px 0 0 #A7EBF2':'transparent') }; };
