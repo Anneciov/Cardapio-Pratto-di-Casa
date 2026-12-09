@@ -8738,9 +8738,17 @@ class Component extends DCLogic {
   logCrediario=async(clienteId, empresaId, tipo, valor, descricao)=>{
     await sb.from('rest_crediario_lancamentos').insert({ cliente_id:clienteId, empresa_id:empresaId, tipo, valor, descricao }); };
 
-  concludeOrder=async(dbId)=>{ const { error } = await sb.from('rest_pedidos').update({ status:'entregue', entregue_em:new Date().toISOString() }).eq('id',dbId);
-    if(error){ this.showToast('Erro: '+error.message); return; }
-    this.showToast('Pedido concluído.'); this.loadPedidos(); this.loadClientesEmpresas();};
+  concludeOrder=async(dbId)=>{ const w=(()=>{ try{ return window.open('about:blank','_blank'); }catch(x){ return null; } })(); // abre já no clique (senão o navegador bloqueia a janela)
+    let ped=null; try{ const r=await sb.from('rest_pedidos').select('status,nome_cliente,telefone_contato,rest_clientes(nome,telefone)').eq('id',dbId).maybeSingle(); ped=r.data; }catch(x){}
+    const { error } = await sb.from('rest_pedidos').update({ status:'entregue', entregue_em:new Date().toISOString() }).eq('id',dbId);
+    if(error){ if(w) w.close(); this.showToast('Erro: '+error.message); return; }
+    this.showToast('Pedido concluído.'); this.loadPedidos(); this.loadClientesEmpresas();
+    // abre o WhatsApp com a mensagem pronta para o cliente (só se o pedido ainda não estava concluído e tem telefone)
+    const cli=(ped&&ped.rest_clientes)||{}; let tel=String((ped&&ped.telefone_contato)||cli.telefone||'').replace(/\D/g,'');
+    if(!ped||ped.status==='entregue'||tel.length<10){ if(w) w.close(); return; } if(tel.length<=11) tel='55'+tel;
+    const nome=String(ped.nome_cliente||cli.nome||'').trim().split(/\s+/)[0];
+    const url='https://wa.me/'+tel+'?text='+encodeURIComponent('Olá'+(nome?', '+nome:'')+'! Já estamos preparando seu pedido. Agradecemos a preferência! 🍽️');
+    if(w){ try{ w.opener=null; }catch(x){} w.location.href=url; } else this.showToast('O navegador bloqueou a janela do WhatsApp. Permita pop-ups para este site.'); };
 
   /* ================= ENTREGAS ================= */
   submitDelivery=async(e)=>{ e.preventDefault(); const f=e.target.elements;
