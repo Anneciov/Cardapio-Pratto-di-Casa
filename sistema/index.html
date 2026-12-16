@@ -4703,7 +4703,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   <!-- TOAST -->
   <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:60;max-width:min(92vw,420px)">
+    <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:100000;max-width:min(92vw,420px)">
       <div class="toast-item {{ toastTypeClass }}">
         <div class="toast-icon">
           <sc-if value="{{ isToastError }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-6 6 M9 9l6 6"></path></svg></sc-if>
