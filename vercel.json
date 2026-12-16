@@ -48,5 +48,13 @@
         }
       ]
     }
-  ]
+  ],
+  "regions": [
+    "gru1"
+  ],
+  "functions": {
+    "api/nfce.js": {
+      "maxDuration": 60
+    }
+  }
 }

@@ -1,0 +1,6 @@
+{
+  "name": "pratto-di-casa",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "dependencies": { "node-forge": "^1.3.2" }
+}

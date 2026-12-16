@@ -7380,10 +7380,25 @@ class Component extends DCLogic {
     this.showToast('Item removido do prato.'); this.loadItemComplementos(); };
   closeCardapioForm=()=>this.setState({modal:null, cardapioForm:null});
   // envia um arquivo de imagem para o Supabase e devolve o endereço público (no modo demonstração, fica só na tela)
-  /* ============ NOTA FISCAL (NFC-e): só no computador do balcão, pelo programa local (whatsapp-local/nfce.js) ============ */
+  /* ============ NOTA FISCAL (NFC-e): online em /api/nfce (o programa local é o modo antigo) ============ */
   _nfSessao='';
   _nfEsc=(s)=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  // primeiro o servidor online (Vercel); o programa local só vale enquanto o online não estiver ativado
+  _nfOnline=async(rota,corpo)=>{
+    if(location.protocol==='file:'||this._demo||!sb) return null;
+    const { data }=await sb.auth.getSession(); const acesso=data&&data.session&&data.session.access_token;
+    if(!acesso) return null;
+    let r;
+    try{ r=await fetch('/api/nfce',{ method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+acesso }, body:JSON.stringify({rota,corpo}) }); }
+    catch(e){ throw new Error('Sem conexão com o servidor da Nota Fiscal. Confira a internet. Se estava emitindo, veja em "Notas emitidas" antes de tentar de novo.'); }
+    let j=null; try{ j=await r.json(); }catch(e){}
+    if(r.status===404&&!j) return null;
+    if(j&&j.inativa) return null;
+    if(!j) throw new Error('O servidor da Nota Fiscal não respondeu (erro '+r.status+'). Veja em "Notas emitidas" antes de tentar de novo.');
+    if(!r.ok||j.error){ const er=new Error(j.error||('erro '+r.status)); er.status=r.status; throw er; }
+    return j; };
   _nf=async(metodo,rota,corpo)=>{
+    const online=await this._nfOnline(rota,corpo); if(online) return online;
     if(!this.state.waLocalToken) await this.waProcurarLocal();
     const tk=this.state.waLocalToken;
     if(!tk) throw new Error('O programa do Pratto di Casa (WhatsApp e Nota Fiscal) não está aberto neste computador. Abra o sistema pelo atalho da área de trabalho.');
@@ -7422,7 +7437,7 @@ class Component extends DCLogic {
     const bt='border:1px solid #2d4659;background:transparent;color:#e6eef3;border-radius:10px;padding:8px 13px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit';
     this._nfOv.querySelector('#nf-caixa').innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #23384a;background:#0b141c">'+
       '<div style="font-size:17px;font-weight:700;flex:1">Nota Fiscal (NFC-e) <span style="font-weight:400;color:#8aa3b3;font-size:13px">· Nota Fiscal Paulista</span></div>'+amb+
-      (st.desbloqueado?'<button data-nf="bloquear" style="'+bt+'">Bloquear</button>':'')+'<button data-nf="fechar" style="'+bt+';background:#26658C;border-color:#26658C">Fechar</button></div>'+corpo; };
+      (st.desbloqueado&&!st.online?'<button data-nf="bloquear" style="'+bt+'">Bloquear</button>':'')+'<button data-nf="fechar" style="'+bt+';background:#26658C;border-color:#26658C">Fechar</button></div>'+corpo; };
   _nfCampo=(rot,nome,valor,extra)=>'<label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9fb6c4;font-weight:600">'+rot+
     '<input name="'+nome+'" value="'+this._nfEsc(valor)+'" '+(extra||'')+' style="background:#0b141c;border:1px solid #2d4659;border-radius:9px;padding:9px 11px;color:#e6eef3;font-size:14px;font-family:inherit;font-weight:400"></label>';
   _nfDesenhar=()=>{ const st=this._nfEstado||{}; const E=this._nfEsc;
@@ -7510,7 +7525,7 @@ class Component extends DCLogic {
       sec('Dados fiscais dos produtos (confirme com o contador)', grade(C('NCM','ncm',f.ncm||'21069090','inputmode="numeric"')+C('CFOP','cfop',f.cfop||'5102','inputmode="numeric"')+C('CSOSN (Simples) / CST','csosn',f.csosn||'102','inputmode="numeric"')+C('Origem','origem',f.origem||'0','inputmode="numeric"')+C('Unidade','unidade',f.unidade||'UN'),3))+
       sec('Ambiente e numeração', '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">'+radio(2,'Homologação','teste na SEFAZ, sem valor fiscal')+radio(1,'Produção','nota de verdade, vale para o cliente')+'</div>'+
         grade(C('Série','serie',c.serie||1,'inputmode="numeric"')+C('Próximo número (deste ambiente)','proximo',c.proximo||1,'inputmode="numeric"')))+
-      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" style="'+btP+'">Salvar configuração</button><button type="button" data-nf="testar" style="'+btS+'">Testar conexão com a SEFAZ</button><button type="button" data-nf="trocarSenha" style="'+btS+'">Trocar senha da guia</button></div></form>'; };
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" style="'+btP+'">Salvar configuração</button><button type="button" data-nf="testar" style="'+btS+'">Testar conexão com a SEFAZ</button>'+(st.online?'':'<button type="button" data-nf="trocarSenha" style="'+btS+'">Trocar senha da guia</button>')+'</div></form>'; };
   _nfLerArquivo=(file)=>new Promise((ok,erro)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result||'')); r.onerror=()=>erro(new Error('Não consegui ler o arquivo do certificado.')); r.readAsDataURL(file); });
   _nfAcao=async(acao,el)=>{
     const so=(v)=>String(v==null?'':v).replace(/[^0-9]/g,'');
