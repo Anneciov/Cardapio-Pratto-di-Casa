@@ -2853,7 +2853,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             <sc-if value="{{ signupError }}" hint-placeholder-val="{{ false }}"><div class="pdc-auth-msg err">{{ signupError }}</div></sc-if>
             <sc-if value="{{ signupSuccess }}" hint-placeholder-val="{{ false }}"><div class="pdc-auth-msg ok">{{ signupSuccess }}</div></sc-if>
             <sc-if value="{{ hasSlots }}" hint-placeholder-val="{{ true }}"><button type="submit" class="pdc-auth-btn">{{ signupBtnLabel }}</button></sc-if>
-            <sc-if value="{{ noSlots }}" hint-placeholder-val="{{ false }}"><div class="pdc-auth-aviso">Limite de 5 contas atingido. Peça pro administrador liberar uma vaga.</div></sc-if>
+            <sc-if value="{{ noSlots }}" hint-placeholder-val="{{ false }}"><div class="pdc-auth-aviso">O cadastro de novas contas está fechado. Fale com o administrador.</div></sc-if>
           </form>
         </sc-if>
         <div class="pdc-auth-pe">Acesso restrito · Pratto di Casa</div>
@@ -5609,10 +5609,10 @@ class Component extends DCLogic {
   waIniciar = async () => {
     if (this._demo) return;
     if (this.state.waLocalToken) return this.waLocalIniciar();
-    if (location.protocol !== 'file:') return; // online: o WhatsApp fica só no computador do restaurante (programa local)
+    if (!this._cxNfPode()) return; // celular não tem o programa local do WhatsApp
     if (await this.waProcurarLocal()) return;
     // programa ainda não está ligado: tenta de novo a cada 15 s (liga sozinho quando ele abrir)
-    if (!this._waProcura) this._waProcura = setInterval(() => { if (!this.state.waLocalToken) this.waProcurarLocal(); }, 15000);
+    if (!this._waProcura && (location.protocol === 'file:' || this._lsGet('pdc_wa_local_token', ''))) this._waProcura = setInterval(() => { if (!this.state.waLocalToken) this.waProcurarLocal(); }, 15000);
     return; // WhatsApp só pelo programa local (whatsapp-local)
     await sbReady; if (!sb) return;
     this._waCanal = sb.channel('wa-evolution')
@@ -6043,7 +6043,7 @@ class Component extends DCLogic {
     await sbReady;
     if (!sb) { this.setState({ signupError: 'Não foi possível carregar a biblioteca do Supabase. Verifique sua conexão e recarregue a página.', signupLoading: false }); return; }
     const { data: slots } = await sb.rpc('rest_staff_slots_remaining');
-    if (!slots || slots <= 0) { this.setState({ signupError: 'Limite de 5 contas atingido. Peça pro administrador liberar uma vaga.', signupLoading: false, signupSlots: 0 }); return; }
+    if (!slots || slots <= 0) { this.setState({ signupError: 'O cadastro de novas contas está fechado. Fale com o administrador.', signupLoading: false, signupSlots: 0 }); return; }
     const { data, error } = await sb.auth.signUp({ email: f.email.value, password: f.password.value, options: { data: { nome: f.name.value } } });
     if (error) { this.setState({ signupError: 'Erro ao criar conta: ' + error.message, signupLoading: false }); return; }
     if (data.session) {
