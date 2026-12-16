@@ -7550,7 +7550,10 @@ class Component extends DCLogic {
         const j=await this._nf('POST','/nfce/config',corpo);
         this._nfEstado={...this._nfEstado, config:j.config, falta:j.falta}; this._nfErro='';
         this.showToast(j.falta&&j.falta.length?'Configuração salva. Ainda falta: '+j.falta.join(', ')+'.':'Configuração salva.'); return this._nfDesenhar(); }
-      if(acao==='testar'){ this.showToast('Testando a conexão com a SEFAZ…');
+      if(acao==='testar'){ const f=el.form, arq=f&&f.elements.pfx&&f.elements.pfx.files&&f.elements.pfx.files[0];
+        // certificado escolhido e ainda não salvo: salva antes de testar
+        if(arq){ this._nfErro=''; await this._nfAcao('salvarConfig',f); if(this._nfErro) return; }
+        this.showToast('Testando a conexão com a SEFAZ…');
         const j=await this._nf('POST','/nfce/testar',{});
         this.showToast(j.ok?'SEFAZ respondeu: '+j.xMotivo+' ('+(j.ambiente===1?'produção':'homologação')+').':'SEFAZ: '+j.cStat+' — '+j.xMotivo, 8000); return; }
       if(acao==='escolher'){ const o=(this.state.orders||[]).find(x=>String(x.dbId)===String(el.dataset.pedido)); if(!o) return;
