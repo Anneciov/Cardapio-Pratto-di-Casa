@@ -7409,128 +7409,251 @@ class Component extends DCLogic {
     if(r.status===401) this._nfSessao='';
     if(!r.ok||j.error){ const er=new Error(j.error||('erro '+r.status)); er.status=r.status; throw er; }
     return j; };
+  _nfIc={
+    nota:'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z M8 8h8 M8 12h8 M8 16h5',
+    lista:'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01',
+    ajustes:'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6',
+    escudo:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4',
+    chave:'M15.5 7.5l3 3L22 7l-3-3 M21 2l-9.6 9.6 M11.4 11.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78z',
+    predio:'M3 21h18 M5 21V7l8-4v18 M19 21V11l-6-4 M9 9v.01 M9 12v.01 M9 15v.01 M9 18v.01',
+    etiqueta:'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z M7 7h.01',
+    numero:'M4 9h16 M4 15h16 M10 3L8 21 M16 3l-2 18',
+    pulso:'M22 12h-4l-3 9L9 3l-3 9H2',
+    ok:'M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3',
+    alerta:'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z M12 9v4 M12 17h.01',
+    erro:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M15 9l-6 6 M9 9l6 6',
+    relogio:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
+    impressora:'M6 9V2h12v7 M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v8H6z',
+    proibido:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M4.93 4.93l14.14 14.14',
+    atualizar:'M23 4v6h-6 M20.49 15a9 9 0 1 1-2.12-9.36L23 10',
+    enviar:'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z',
+    salvar:'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z M17 21v-8H7v8 M7 3v5h8',
+    fechar:'M18 6L6 18 M6 6l12 12',
+    cadeado:'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4',
+    voltar:'M19 12H5 M12 19l-7-7 7-7',
+    mais:'M12 5v14 M5 12h14',
+    arquivo:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M17 8l-5-5-5 5 M12 3v12',
+    sacola:'M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z M3 6h18 M16 10a4 4 0 0 1-8 0'
+  };
+  _nfI=(n,t)=>'<svg class="nf-i" width="'+(t||18)+'" height="'+(t||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+this._nfIc[n]+'"/></svg>';
+  _nfCss=()=>{ if(document.getElementById('nf-estilo')) return; const s=document.createElement('style'); s.id='nf-estilo'; s.textContent=`
+.nf-ov{position:fixed;inset:0;z-index:99990;background:rgba(1,10,20,.82);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 16px;font-family:inherit;animation:nfFade .18s ease-out}
+.nf-caixa{width:min(1040px,100%);background:#0e1923;border:1px solid #1f3446;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.55);color:#e6eef3;overflow:clip;animation:nfSobe .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes nfFade{from{opacity:0}}@keyframes nfSobe{from{opacity:0;transform:translateY(10px) scale(.99)}}@keyframes nfGira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nf-ov,.nf-caixa{animation:none!important}.nf-spin{animation-duration:2.4s!important}}
+.nf-ov *,.nf-ov *::before,.nf-ov *::after{box-sizing:border-box}
+.nf-i{flex-shrink:0;display:block}
+.nf-certok>div,.nf-sech>div{min-width:0;overflow-wrap:anywhere}
+.nf-top{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #1f3446;background:linear-gradient(180deg,#0b151e,#0d1821);flex-wrap:wrap}
+.nf-logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(232,176,75,.14);color:#e8b04b;border:1px solid rgba(232,176,75,.3);flex-shrink:0}
+.nf-tit{flex:1;min-width:180px}.nf-tit b{display:block;font-size:17px}.nf-tit small{color:#8aa3b3;font-size:12.5px}
+.nf-pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nf-pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.nf-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;display:block}
+.nf-pill.teste{background:#3a2e12;color:#f5c451}.nf-pill.ok{background:#123224;color:#4ade80}.nf-pill.erro{background:#3a2120;color:#f3a08c}.nf-pill.neutro{background:#1a2a37;color:#9fb6c4}
+.nf-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #2d4659;background:transparent;color:#e6eef3;border-radius:10px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,transform .1s}
+.nf-bt:hover{background:#16283a;border-color:#3d5c74}.nf-bt:active{transform:scale(.98)}
+.nf-bt:focus-visible,.nf-tab:focus-visible,.nf-arq:focus-within,.nf-radio:focus-within{outline:2px solid #54ACBF;outline-offset:2px}
+.nf-bt.pri{background:#26658C;border-color:#26658C;color:#fff}.nf-bt.pri:hover{background:#2d76a3}
+.nf-bt.verde{color:#4ade80;border-color:#23503a}.nf-bt.verm{color:#f3a08c;border-color:#5a332c}.nf-bt.amar{color:#f5c451;border-color:#5a4a20}
+.nf-bt.sm{min-height:36px;padding:6px 12px;font-size:12.5px}.nf-bt[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.nf-tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid #1f3446;overflow-x:auto}
+.nf-tab{display:inline-flex;align-items:center;gap:8px;background:none;border:none;border-bottom:3px solid transparent;color:#9fb6c4;padding:14px 10px 12px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:color .15s}
+.nf-tab:hover{color:#e6eef3}.nf-tab[aria-selected=true]{color:#fff;border-bottom-color:#54ACBF}.nf-tab[aria-selected=true] .nf-i{color:#54ACBF}
+.nf-cont{background:#1a2a37;color:#9fb6c4;border-radius:999px;font-size:11px;padding:1px 8px}
+.nf-corpo{padding:18px 20px 24px}
+.nf-aviso{display:flex;gap:11px;align-items:flex-start;border-radius:12px;padding:12px 14px;line-height:1.45;margin-bottom:14px;font-size:14px}
+.nf-aviso .nf-i{margin-top:1px}
+.nf-aviso.amar{background:#2e2510;border:1px solid #5a4a20;color:#f5c451}.nf-aviso.verm{background:#2e1c1a;border:1px solid #5a332c;color:#f3a08c}
+.nf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.nf-chip{background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.3);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.nf-sec{border:1px solid #1f3446;border-radius:14px;padding:16px;margin-bottom:14px;background:#0f1c27}
+.nf-sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}.nf-sech b{font-size:15px;display:block}.nf-sech small{color:#8aa3b3;font-size:12.5px;display:block;margin-top:2px;line-height:1.4}
+.nf-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(84,172,191,.12);color:#7fd0df;flex-shrink:0}
+.nf-ico.amar{background:rgba(232,176,75,.13);color:#e8b04b}.nf-ico.verde{background:rgba(74,222,128,.12);color:#4ade80}.nf-ico.verm{background:rgba(243,160,140,.12);color:#f3a08c}.nf-ico.cinza{background:#1a2a37;color:#9fb6c4}
+.nf-grade{display:grid;gap:12px}
+.nf-campo{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#9fb6c4;font-weight:600}
+.nf-campo input,.nf-campo select{background:#0a131b;border:1px solid #2d4659;border-radius:10px;padding:10px 12px;color:#e6eef3;font-size:14px;font-family:inherit;font-weight:400;min-height:42px;transition:border-color .15s,box-shadow .15s}
+.nf-campo input:focus,.nf-campo select:focus{border-color:#54ACBF;box-shadow:0 0 0 3px rgba(84,172,191,.18);outline:none}
+.nf-arq{position:relative;display:flex;align-items:center;gap:10px;border:1px dashed #3d5c74;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:42px;color:#cfe0ea;font-weight:500;font-size:14px;transition:border-color .15s,background .15s}
+.nf-arq:hover{border-color:#54ACBF;background:#0c1822}.nf-arq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nf-arq input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.nf-certok{display:flex;align-items:center;gap:9px;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;line-height:1.4}
+.nf-linha{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #1c2e3c;border-radius:12px;margin-bottom:8px;background:#0f1c27;flex-wrap:wrap;transition:border-color .15s}
+.nf-linha:hover{border-color:#2d4659}
+.nf-val{font-family:'Space Mono',monospace;font-weight:700;white-space:nowrap}
+.nf-mut{color:#8aa3b3;font-size:13px}
+.nf-vazio{text-align:center;padding:44px 16px;color:#8aa3b3;line-height:1.5}.nf-vazio .nf-ico{width:58px;height:58px;border-radius:17px;margin:0 auto 14px}
+.nf-spin{display:block;width:28px;height:28px;border-radius:50%;border:3px solid #23384a;border-top-color:#54ACBF;animation:nfGira .8s linear infinite;margin:0 auto 12px}
+.nf-spin.p{width:16px;height:16px;border-width:2px;margin:0}
+.nf-radio{display:flex;gap:10px;align-items:flex-start;border:1px solid #2d4659;border-radius:12px;padding:12px 14px;cursor:pointer;flex:1;min-width:220px;transition:border-color .15s,background .15s}
+.nf-radio.on{border-color:#54ACBF;background:rgba(84,172,191,.08)}
+.nf-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.nf-barra{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px;margin:4px -20px -24px;background:rgba(14,25,35,.96);border-top:1px solid #1f3446;backdrop-filter:blur(6px)}
+@media (max-width:640px){.nf-grade{grid-template-columns:1fr!important}.nf-emit{grid-template-columns:1fr!important}.nf-ov{padding:0}.nf-caixa{border-radius:0;min-height:100%}.nf-corpo{padding:16px 14px 20px}.nf-barra{margin:4px -14px -20px;padding:12px 14px}}
+`; document.head.appendChild(s); };
   abrirNotaFiscal=async()=>{
     if(this._nfOv) return;
-    const ov=document.createElement('div'); this._nfOv=ov;
-    ov.style.cssText='position:fixed;inset:0;z-index:99990;background:rgba(1,12,24,.86);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;font-family:inherit';
-    ov.innerHTML='<div id="nf-caixa" style="width:min(1000px,100%);background:#0f1a24;border:1px solid #23384a;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);color:#e6eef3;overflow:hidden"></div>';
+    this._nfCss();
+    const ov=document.createElement('div'); this._nfOv=ov; ov.className='nf-ov';
+    ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Nota Fiscal');
+    ov.innerHTML='<div id="nf-caixa" class="nf-caixa"></div>';
     document.body.appendChild(ov);
     this._nfTecla=(e)=>{ if(e.key==='Escape') this.fecharNotaFiscal(); }; document.addEventListener('keydown',this._nfTecla);
     const cx=ov.querySelector('#nf-caixa');
     cx.addEventListener('click',(e)=>{ const b=e.target.closest('[data-nf]'); if(b) this._nfAcao(b.dataset.nf,b); });
     cx.addEventListener('submit',(e)=>{ e.preventDefault(); const f=e.target; if(f.dataset.nfForm) this._nfAcao(f.dataset.nfForm,f); });
+    cx.addEventListener('change',(e)=>{ const i=e.target;
+      if(i.name==='pfx'){ const a=i.files&&i.files[0], t=i.closest('.nf-arq'); if(t) t.querySelector('span').textContent=a?a.name:'Escolher arquivo .pfx'; }
+      if(i.name==='ambiente'&&i.form) i.form.querySelectorAll('.nf-radio').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked)); });
     this._nfAba=this._nfAba||'emitir'; this._nfVenda=null; this._nfResultado=null; this._nfErro='';
-    await this._nfCarregar(); };
+    try{ this._nfTeste=JSON.parse(localStorage.getItem('pdc_nf_teste')||'null'); }catch(e){ this._nfTeste=null; }
+    await this._nfCarregar();
+    this._nfAutoTeste(); };
   fecharNotaFiscal=()=>{ if(this._nfOv){ this._nfOv.remove(); this._nfOv=null; } if(this._nfTecla) document.removeEventListener('keydown',this._nfTecla); };
-  _nfCarregar=async()=>{
-    this._nfTela('<div style="padding:40px;text-align:center;color:#9fb6c4">Carregando…</div>');
+  // ── conexão com a SEFAZ: o último teste fica visível no topo e na Configuração ──
+  _nfAmb=()=>(((this._nfEstado||{}).config||{}).ambiente===1?1:2);
+  _nfTesteVale=()=>{ const t=this._nfTeste; return !!t&&(t.estado==='testando'||!t.amb||t.amb===this._nfAmb()); };
+  _nfAutoTeste=()=>{ const st=this._nfEstado||{}, c=st.config||{}, t=this._nfTeste;
+    if(!this._nfOv||!st.desbloqueado||!c.certificado||!c.certificado.titular||st.admin===false) return;
+    if(this._nfTesteVale()&&t.estado!=='testando'&&Date.now()-t.quando<30*60000) return;
+    this._nfTestar(); };
+  _nfTestar=async()=>{ const amb=this._nfAmb();
+    this._nfTeste={estado:'testando',amb}; this._nfAtualizarConx();
+    let t; try{ const j=await this._nf('POST','/nfce/testar',{}); t={ estado:j.ok?'ok':'erro', msg:j.ok?j.xMotivo:(j.cStat+' — '+j.xMotivo), amb:j.ambiente||amb, quando:Date.now() }; }
+    catch(e){ t={ estado:'erro', msg:e.message||String(e), amb, quando:Date.now() }; }
+    this._nfTeste=t; try{ localStorage.setItem('pdc_nf_teste',JSON.stringify(t)); }catch(e){}
+    this._nfAtualizarConx(); return t; };
+  _nfAtualizarConx=()=>{ if(!this._nfOv) return; const p=this._nfOv.querySelector('#nf-conx'); if(p) p.innerHTML=this._nfConxPill();
+    const c=this._nfOv.querySelector('#nf-conx-card'); if(c) c.innerHTML=this._nfConxCard(); };
+  _nfConxPill=()=>{ const t=this._nfTeste; if(!this._nfTesteVale()) return '<span class="nf-pill neutro"><i></i>SEFAZ não testada</span>';
+    if(t.estado==='testando') return '<span class="nf-pill neutro"><i></i>Testando SEFAZ…</span>';
+    return t.estado==='ok'?'<span class="nf-pill ok"><i></i>SEFAZ conectada</span>':'<span class="nf-pill erro"><i></i>SEFAZ com erro</span>'; };
+  _nfConxCard=()=>{ const t=this._nfTeste, E=this._nfEsc, I=this._nfI, amb=this._nfAmb();
+    const est=this._nfTesteVale()?t.estado:'nada';
+    const hora=t&&t.quando?new Date(t.quando).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+    const txt=est==='ok'?'<span style="color:#4ade80;font-weight:700">Conectada</span> · '+E(t.msg)+' · testado em '+hora
+      :est==='erro'?'<span style="color:#f3a08c;font-weight:700">Falhou</span> · '+E(t.msg)
+      :est==='testando'?'Testando a conexão…':'Ainda não testada '+(amb===1?'em produção':'em homologação')+'.';
+    const ic=est==='testando'?'<span class="nf-spin p"></span>':I(est==='ok'?'ok':est==='erro'?'erro':'pulso',18);
+    return '<div class="nf-sech" style="margin:0;flex-wrap:wrap"><div class="nf-ico '+({ok:'verde',erro:'verm'}[est]||'')+'">'+ic+'</div>'+
+      '<div style="flex:1;min-width:200px"><b>Conexão com a SEFAZ</b><small role="status" aria-live="polite">'+txt+'</small></div>'+
+      '<button type="button" class="nf-bt sm" data-nf="testar"'+(est==='testando'?' disabled':'')+'>'+I('atualizar',15)+(est==='ok'?'Testar de novo':'Testar conexão')+'</button></div>'; };
+  _nfCarregar=async()=>{ const I=this._nfI;
+    this._nfTela('<div class="nf-vazio"><span class="nf-spin"></span>Carregando…</div>');
     try{ this._nfEstado=await this._nf('GET','/nfce/estado'); }
-    catch(e){ this._nfEstado=null; this._nfTela('<div style="padding:34px 28px"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Nota Fiscal indisponível</div><div style="color:#f3a08c;line-height:1.5">'+this._nfEsc(e.message)+'</div></div>'); return; }
+    catch(e){ this._nfEstado=null; this._nfTela('<div class="nf-vazio"><div class="nf-ico verm">'+I('erro',28)+'</div><div style="font-size:18px;font-weight:700;color:#e6eef3;margin-bottom:6px">Nota Fiscal indisponível</div><div style="color:#f3a08c;max-width:520px;margin:0 auto">'+this._nfEsc(e.message)+'</div><div style="margin-top:18px"><button class="nf-bt" data-nf="recarregar">'+I('atualizar',16)+'Tentar de novo</button></div></div>'); return; }
     const st=this._nfEstado;
     if(st.desbloqueado&&st.falta&&st.falta.length&&!this._nfAbaEscolhida) this._nfAba='config';
     if(st.desbloqueado&&this._nfAba==='notas') await this._nfCarregarNotas();
     else if(st.desbloqueado) { try{ this._nfNotas=(await this._nf('GET','/nfce/notas')).notas||[]; }catch(e){ this._nfNotas=[]; } }
     this._nfDesenhar(); };
   _nfCarregarNotas=async()=>{ try{ this._nfNotas=(await this._nf('GET','/nfce/notas')).notas||[]; }catch(e){ this._nfErro=e.message; this._nfNotas=[]; } };
-  _nfTela=(corpo)=>{ if(!this._nfOv) return; const st=this._nfEstado||{}; const cfg=st.config;
-    const amb=cfg?(cfg.ambiente===1?'<span style="background:#153726;color:#4ade80;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700">PRODUÇÃO</span>':'<span style="background:#3a2e12;color:#f5c451;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700">HOMOLOGAÇÃO (TESTE)</span>'):'';
-    const bt='border:1px solid #2d4659;background:transparent;color:#e6eef3;border-radius:10px;padding:8px 13px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit';
-    this._nfOv.querySelector('#nf-caixa').innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #23384a;background:#0b141c">'+
-      '<div style="font-size:17px;font-weight:700;flex:1">Nota Fiscal (NFC-e) <span style="font-weight:400;color:#8aa3b3;font-size:13px">· Nota Fiscal Paulista</span></div>'+amb+
-      (st.desbloqueado&&!st.online?'<button data-nf="bloquear" style="'+bt+'">Bloquear</button>':'')+'<button data-nf="fechar" style="'+bt+';background:#26658C;border-color:#26658C">Fechar</button></div>'+corpo; };
-  _nfCampo=(rot,nome,valor,extra)=>'<label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9fb6c4;font-weight:600">'+rot+
-    '<input name="'+nome+'" value="'+this._nfEsc(valor)+'" '+(extra||'')+' style="background:#0b141c;border:1px solid #2d4659;border-radius:9px;padding:9px 11px;color:#e6eef3;font-size:14px;font-family:inherit;font-weight:400"></label>';
-  _nfDesenhar=()=>{ const st=this._nfEstado||{}; const E=this._nfEsc;
-    const btP='background:#26658C;color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit';
-    const erro=this._nfErro?'<div style="margin:0 0 14px;background:#3a2622;border:1px solid #6b3b31;color:#f3a08c;border-radius:10px;padding:11px 14px;line-height:1.45">'+E(this._nfErro)+'</div>':'';
+  _nfTela=(corpo)=>{ if(!this._nfOv) return; const st=this._nfEstado||{}; const cfg=st.config; const I=this._nfI;
+    const amb=cfg?(cfg.ambiente===1?'<span class="nf-pill ok"><i></i>Produção</span>':'<span class="nf-pill teste"><i></i>Homologação (teste)</span>'):'';
+    const conx=cfg&&st.desbloqueado?'<span id="nf-conx">'+this._nfConxPill()+'</span>':'';
+    this._nfOv.querySelector('#nf-caixa').innerHTML='<div class="nf-top"><div class="nf-logo">'+I('nota',22)+'</div>'+
+      '<div class="nf-tit"><b>Nota Fiscal (NFC-e)</b><small>Nota Fiscal Paulista · SEFAZ-SP</small></div>'+
+      '<div class="nf-pills">'+conx+amb+'</div>'+
+      (st.desbloqueado&&!st.online?'<button class="nf-bt sm" data-nf="bloquear">'+I('cadeado',15)+'Bloquear</button>':'')+
+      '<button class="nf-bt sm" data-nf="fechar">'+I('fechar',16)+'Fechar</button></div>'+corpo; };
+  _nfCampo=(rot,nome,valor,extra)=>'<label class="nf-campo">'+rot+'<input name="'+nome+'" value="'+this._nfEsc(valor)+'" '+(extra||'')+'></label>';
+  _nfDesenhar=()=>{ const st=this._nfEstado||{}; const E=this._nfEsc, I=this._nfI;
+    const erro=this._nfErro?'<div class="nf-aviso verm" role="alert">'+I('erro',18)+'<div>'+E(this._nfErro)+'</div></div>':'';
     if(!st.temSenha||!st.desbloqueado){
       const criar=!st.temSenha;
-      this._nfTela('<form data-nf-form="'+(criar?'criarSenha':'entrar')+'" style="padding:34px 28px;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px">'+
+      this._nfTela('<form data-nf-form="'+(criar?'criarSenha':'entrar')+'" style="padding:34px 24px;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px">'+
+        '<div class="nf-ico amar" style="width:52px;height:52px;border-radius:15px">'+I('cadeado',24)+'</div>'+
         '<div style="font-size:19px;font-weight:700">'+(criar?'Crie a senha da guia Nota Fiscal':'Guia protegida')+'</div>'+
-        '<div style="color:#9fb6c4;line-height:1.5;font-size:14px">'+(criar?'Só quem souber esta senha vai poder ver a configuração, cadastrar o certificado e emitir notas. Mínimo de 6 caracteres.':'Digite a senha da Nota Fiscal para continuar.')+'</div>'+erro+
+        '<div class="nf-mut" style="font-size:14px;line-height:1.5">'+(criar?'Só quem souber esta senha vai poder ver a configuração, cadastrar o certificado e emitir notas. Mínimo de 6 caracteres.':'Digite a senha da Nota Fiscal para continuar.')+'</div>'+erro+
         this._nfCampo('Senha','senha','','type="password" autocomplete="new-password" required minlength="6"')+(criar?this._nfCampo('Repita a senha','senha2','','type="password" autocomplete="new-password" required minlength="6"'):'')+
-        '<button type="submit" style="'+btP+'">'+(criar?'Criar senha e entrar':'Entrar')+'</button></form>');
+        '<button type="submit" class="nf-bt pri" style="min-height:46px">'+I('cadeado',17)+(criar?'Criar senha e entrar':'Entrar')+'</button></form>');
       setTimeout(()=>{ const i=this._nfOv&&this._nfOv.querySelector('input[name=senha]'); if(i) i.focus(); },50); return; }
-    const aba=(id,rot)=>'<button data-nf="aba" data-aba="'+id+'" style="background:none;border:none;border-bottom:3px solid '+(this._nfAba===id?'#54ACBF':'transparent')+';color:'+(this._nfAba===id?'#fff':'#9fb6c4')+';padding:12px 4px;margin-right:22px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit">'+rot+'</button>';
-    const falta=st.falta&&st.falta.length?'<div style="margin:14px 0 0;background:#3a2e12;border:1px solid #6b5520;color:#f5c451;border-radius:10px;padding:11px 14px;line-height:1.45">Falta preencher na Configuração: <b>'+E(st.falta.join(', '))+'</b>.</div>':'';
+    const nNotas=(this._nfNotas||[]).length;
+    const aba=(id,ic,rot,cont)=>'<button class="nf-tab" role="tab" data-nf="aba" data-aba="'+id+'" aria-selected="'+(this._nfAba===id)+'">'+I(ic,17)+rot+(cont?'<span class="nf-cont">'+cont+'</span>':'')+'</button>';
+    const falta=st.falta&&st.falta.length?'<div class="nf-aviso amar">'+I('alerta',18)+'<div><b>Falta preencher na Configuração para emitir</b><div class="nf-chips">'+st.falta.map(x=>'<span class="nf-chip">'+E(x)+'</span>').join('')+'</div></div></div>':'';
     let corpo='';
     if(this._nfAba==='config') corpo=this._nfHtmlConfig();
     else if(this._nfAba==='notas') corpo=this._nfHtmlNotas();
     else corpo=this._nfHtmlEmitir();
-    this._nfTela('<div style="padding:0 20px;border-bottom:1px solid #23384a">'+aba('emitir','Emitir nota')+aba('notas','Notas emitidas')+aba('config','Configuração')+'</div>'+
-      '<div style="padding:18px 20px 24px">'+falta+(falta?'<div style="height:14px"></div>':'')+erro+corpo+'</div>'); };
+    this._nfTela('<div class="nf-tabs" role="tablist">'+aba('emitir','enviar','Emitir nota')+aba('notas','lista','Notas emitidas',nNotas)+aba('config','ajustes','Configuração')+'</div>'+
+      '<div class="nf-corpo">'+falta+erro+corpo+'</div>'); };
   _nfPagLabel={dinheiro:'Dinheiro',pix:'PIX',credito:'Cartão de crédito',debito:'Cartão de débito',vr:'Vale-refeição',crediario:'Crediário'};
-  _nfHtmlEmitir=()=>{ const E=this._nfEsc; const brl=(v)=>this.brl(v);
-    const btP='background:#26658C;color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit';
-    const btS='border:1px solid #2d4659;background:transparent;color:#e6eef3;border-radius:10px;padding:10px 15px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit';
+  _nfHtmlEmitir=()=>{ const E=this._nfEsc, I=this._nfI; const brl=(v)=>this.brl(v);
     if(this._nfResultado){ const n=this._nfResultado;
-      return '<div style="background:#12261b;border:1px solid #23503a;border-radius:14px;padding:20px">'+
-        '<div style="font-size:18px;font-weight:700;color:#4ade80;margin-bottom:6px">Nota autorizada pela SEFAZ</div>'+
-        '<div style="line-height:1.7;color:#cfe3d7">NFC-e nº <b>'+n.numero+'</b> · série '+n.serie+' · '+brl(n.total)+(n.cpf?' · CPF na nota':'')+'<br>Protocolo '+E(n.protocolo)+'<br><span style="font-family:Space Mono,monospace;font-size:12px">'+E(n.chave)+'</span></div>'+
-        '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button data-nf="imprimir" data-chave="'+E(n.chave)+'" style="'+btP+'">Imprimir cupom</button><button data-nf="novaVenda" style="'+btS+'">Emitir outra</button></div></div>'; }
+      return '<div class="nf-sec" style="border-color:#23503a;background:#0f2319;text-align:center;padding:28px 18px">'+
+        '<div class="nf-ico verde" style="width:60px;height:60px;border-radius:50%;margin:0 auto 12px">'+I('ok',30)+'</div>'+
+        '<div style="font-size:19px;font-weight:700;color:#4ade80;margin-bottom:6px" role="status">Nota autorizada pela SEFAZ</div>'+
+        '<div style="line-height:1.7;color:#cfe3d7">NFC-e nº <b>'+n.numero+'</b> · série '+n.serie+' · '+brl(n.total)+(n.cpf?' · CPF na nota':'')+'<br>Protocolo '+E(n.protocolo)+'</div>'+
+        '<div class="nf-mut" style="font-family:Space Mono,monospace;font-size:12px;margin-top:6px;word-break:break-all">'+E(String(n.chave||'').replace(/(.{4})/g,'$1 ').trim())+'</div>'+
+        '<div class="nf-acoes" style="justify-content:center;margin-top:18px"><button class="nf-bt pri" data-nf="imprimir" data-chave="'+E(n.chave)+'">'+I('impressora',17)+'Imprimir cupom</button><button class="nf-bt" data-nf="novaVenda">'+I('mais',17)+'Emitir outra</button></div></div>'; }
     if(this._nfVenda){ const v=this._nfVenda; const o=v.pedido;
-      const itens=(v.itens||[]).map(i=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #23384a"><span>'+E(i.quantidade)+'x '+E(i.descricao)+'</span><span style="font-family:Space Mono,monospace">'+brl(i.valorTotal)+'</span></div>').join('')||'<div style="color:#9fb6c4">Carregando itens…</div>';
+      const itens=(v.itens||[]).map(i=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #23384a"><span><span class="nf-mut">'+E(i.quantidade)+'×</span> '+E(i.descricao)+'</span><span class="nf-val">'+brl(i.valorTotal)+'</span></div>').join('')||'<div class="nf-vazio" style="padding:22px"><span class="nf-spin"></span>Carregando itens…</div>';
       const opts=Object.entries(this._nfPagLabel).map(([k,l])=>'<option value="'+k+'"'+(k===v.pagamento?' selected':'')+'>'+l+'</option>').join('');
       const total=(v.itens||[]).reduce((a,i)=>a+Number(i.valorTotal||0),0);
-      return '<form data-nf-form="emitir" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px">'+
-        '<div><div style="font-size:15px;font-weight:700;margin-bottom:8px">Pedido '+E(o.id)+' · '+E(v.cliente)+'</div>'+itens+
-        '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;padding-top:10px"><span>Total</span><span>'+brl(total)+'</span></div></div>'+
-        '<div style="display:flex;flex-direction:column;gap:12px">'+this._nfCampo('CPF na nota (Nota Fiscal Paulista) — opcional','cpf',v.cpf||'','inputmode="numeric" placeholder="Somente se o cliente pedir" maxlength="14"')+
-        '<label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9fb6c4;font-weight:600">Forma de pagamento<select name="pagamento" style="background:#0b141c;border:1px solid #2d4659;border-radius:9px;padding:9px 11px;color:#e6eef3;font-size:14px;font-family:inherit">'+opts+'</select></label>'+
-        this._nfCampo('Valor recebido em dinheiro (para troco) — opcional','recebido','','inputmode="decimal" placeholder="0,00"')+
-        '<div style="display:flex;gap:10px;margin-top:4px"><button type="submit" '+(v.itens?'':'disabled ')+'style="'+btP+';flex:1">'+(v.enviando?'Enviando para a SEFAZ…':'Emitir nota')+'</button><button type="button" data-nf="voltar" style="'+btS+'">Voltar</button></div></div></form>'; }
+      return '<form data-nf-form="emitir" class="nf-emit" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px">'+
+        '<div class="nf-sec" style="margin:0"><div class="nf-sech"><div class="nf-ico">'+I('sacola',18)+'</div><div><b>Pedido '+E(o.id)+'</b><small>'+E(v.cliente)+'</small></div></div>'+itens+
+        '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding-top:12px"><span>Total</span><span class="nf-val">'+brl(total)+'</span></div></div>'+
+        '<div class="nf-sec" style="margin:0;display:flex;flex-direction:column;gap:12px"><div class="nf-sech" style="margin-bottom:2px"><div class="nf-ico amar">'+I('nota',18)+'</div><div><b>Dados da nota</b><small>CPF só se o cliente pedir</small></div></div>'+
+        this._nfCampo('CPF na nota (Nota Fiscal Paulista)','cpf',v.cpf||'','inputmode="numeric" placeholder="Opcional" maxlength="14" autocomplete="off"')+
+        '<label class="nf-campo">Forma de pagamento<select name="pagamento">'+opts+'</select></label>'+
+        this._nfCampo('Valor recebido em dinheiro (para troco)','recebido','','inputmode="decimal" placeholder="Opcional · 0,00" autocomplete="off"')+
+        '<div class="nf-acoes" style="margin-top:4px"><button type="submit" class="nf-bt pri" style="flex:1;min-height:46px"'+(v.itens&&!v.enviando?'':' disabled')+'>'+(v.enviando?'<span class="nf-spin p"></span>Enviando para a SEFAZ…':I('enviar',17)+'Emitir nota')+'</button>'+
+        '<button type="button" class="nf-bt" data-nf="voltar">'+I('voltar',16)+'Voltar</button></div></div></form>'; }
     const notasPorPedido={}; (this._nfNotas||[]).forEach(n=>{ if(n.pedidoId&&n.status==='autorizada') notasPorPedido[n.pedidoId]=n; });
     const lista=(this.state.orders||[]).filter(o=>o.dbId&&Number(o.total)>0).slice().sort((a,b)=>(b.today?1:0)-(a.today?1:0)).slice(0,40);
-    if(!lista.length) return '<div style="color:#9fb6c4;padding:20px 0">Nenhum pedido para emitir nota. Lance o pedido no sistema e volte aqui.</div>';
-    return '<div style="color:#9fb6c4;font-size:13px;margin-bottom:10px">Escolha o pedido para emitir a nota do consumidor (NFC-e).</div>'+lista.map(o=>{ const n=notasPorPedido[o.dbId];
+    if(!lista.length) return '<div class="nf-vazio"><div class="nf-ico">'+I('sacola',26)+'</div><b style="display:block;color:#e6eef3;font-size:16px;margin-bottom:4px">Nenhum pedido para emitir nota</b>Lance o pedido no sistema e volte aqui.</div>';
+    return '<div class="nf-mut" style="margin-bottom:12px">Escolha o pedido para emitir a nota do consumidor (NFC-e).</div>'+lista.map(o=>{ const n=notasPorPedido[o.dbId];
       const cli=o.waClient||(this.clientName(o.clientId)!=='—'?this.clientName(o.clientId):this.clientName(o.empresaId));
-      return '<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #1c2e3c"><div style="flex:1;min-width:0"><div style="font-weight:600">'+E(o.id)+' · '+E(cli)+(o.today?'':' <span style="color:#7f97a6;font-weight:400">· '+E(o.date)+'</span>')+'</div>'+
-        '<div style="color:#9fb6c4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+E(o.items)+'</div></div><div style="font-family:Space Mono,monospace;font-weight:700">'+brl(o.total)+'</div>'+
-        (n?'<button data-nf="imprimir" data-chave="'+E(n.chave)+'" style="'+btS+';color:#4ade80;border-color:#23503a">Nota nº '+n.numero+' · imprimir</button>':'<button data-nf="escolher" data-pedido="'+E(o.dbId)+'" style="'+btP+';padding:9px 14px;font-size:13px">Emitir NFC-e</button>')+'</div>'; }).join(''); };
-  _nfHtmlNotas=()=>{ const E=this._nfEsc; const brl=(v)=>this.brl(v);
-    const btS='border:1px solid #2d4659;background:transparent;color:#e6eef3;border-radius:9px;padding:7px 11px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit';
-    const cor={autorizada:['Autorizada','#153726','#4ade80'],cancelada:['Cancelada','#2a2f35','#aab4bd'],pendente:['Pendente','#3a2e12','#f5c451'],nao_emitida:['Não emitida','#3a2622','#f3a08c']};
+      return '<div class="nf-linha"><div class="nf-ico'+(n?' verde':'')+'">'+I(n?'ok':'sacola',18)+'</div>'+
+        '<div style="flex:1;min-width:160px"><div style="font-weight:600">'+E(o.id)+' · '+E(cli)+(o.today?'':' <span class="nf-mut" style="font-weight:400">· '+E(o.date)+'</span>')+'</div>'+
+        '<div class="nf-mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+E(o.items)+'</div></div><div class="nf-val">'+brl(o.total)+'</div>'+
+        (n?'<button class="nf-bt sm verde" data-nf="imprimir" data-chave="'+E(n.chave)+'">'+I('impressora',15)+'Nota nº '+n.numero+'</button>':'<button class="nf-bt sm pri" data-nf="escolher" data-pedido="'+E(o.dbId)+'">'+I('enviar',15)+'Emitir NFC-e</button>')+'</div>'; }).join(''); };
+  _nfHtmlNotas=()=>{ const E=this._nfEsc, I=this._nfI; const brl=(v)=>this.brl(v);
+    const cor={autorizada:['Autorizada','ok','ok','verde'],cancelada:['Cancelada','neutro','proibido','cinza'],pendente:['Pendente','teste','relogio','amar'],nao_emitida:['Não emitida','erro','erro','verm']};
     const lista=this._nfNotas||[];
-    if(!lista.length) return '<div style="color:#9fb6c4;padding:20px 0">Nenhuma nota emitida ainda.</div>';
-    return lista.map(n=>{ const c=cor[n.status]||[n.status,'#2a2f35','#aab4bd']; const d=String(n.dhEmi||'');
-      return '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1c2e3c;flex-wrap:wrap">'+
-        '<div style="min-width:120px;font-weight:700">Nº '+n.numero+' <span style="color:#7f97a6;font-weight:400">série '+n.serie+'</span></div>'+
-        '<div style="min-width:130px;color:#9fb6c4;font-size:13px">'+d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)+' '+d.slice(11,16)+(n.ambiente===2?' · teste':'')+'</div>'+
-        '<div style="flex:1;min-width:120px;color:#9fb6c4;font-size:13px">'+(n.pedidoRef?'Pedido '+E(n.pedidoRef)+' · ':'')+(n.cpf?'CPF ***'+E(String(n.cpf).slice(3,9))+'**':'sem CPF')+'</div>'+
-        '<div style="font-family:Space Mono,monospace;font-weight:700;min-width:90px;text-align:right">'+brl(n.total)+'</div>'+
-        '<span style="background:'+c[1]+';color:'+c[2]+';border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700">'+c[0]+'</span>'+
-        (n.status==='autorizada'?'<button data-nf="imprimir" data-chave="'+E(n.chave)+'" style="'+btS+'">Imprimir</button><button data-nf="cancelar" data-chave="'+E(n.chave)+'" style="'+btS+';color:#f3a08c">Cancelar</button>':'')+
-        (n.status==='pendente'?'<button data-nf="consultar" data-chave="'+E(n.chave)+'" style="'+btS+';color:#f5c451">Consultar</button>':'')+
-        (n.motivo&&n.status!=='autorizada'?'<div style="flex-basis:100%;color:#7f97a6;font-size:12px">'+E(n.motivo)+'</div>':'')+'</div>'; }).join(''); };
-  _nfHtmlConfig=()=>{ const st=this._nfEstado||{}; const c=st.config||{}; const e=c.emit||{}; const f=c.fiscal||{}; const E=this._nfEsc; const C=this._nfCampo;
+    if(!lista.length) return '<div class="nf-vazio"><div class="nf-ico">'+I('lista',26)+'</div><b style="display:block;color:#e6eef3;font-size:16px;margin-bottom:4px">Nenhuma nota emitida ainda</b>As notas aparecem aqui assim que a SEFAZ autorizar.</div>';
+    return lista.map(n=>{ const c=cor[n.status]||[n.status,'neutro','nota','cinza']; const d=String(n.dhEmi||'');
+      return '<div class="nf-linha"><div class="nf-ico '+c[3]+'">'+I(c[2],18)+'</div>'+
+        '<div style="flex:1;min-width:180px"><div style="font-weight:700">NFC-e nº '+n.numero+' <span class="nf-mut" style="font-weight:400">· série '+n.serie+'</span></div>'+
+        '<div class="nf-mut">'+d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)+' '+d.slice(11,16)+(n.ambiente===2?' · teste':'')+' · '+(n.pedidoRef?'Pedido '+E(n.pedidoRef)+' · ':'')+(n.cpf?'CPF ***'+E(String(n.cpf).slice(3,9))+'**':'sem CPF')+'</div></div>'+
+        '<div class="nf-val">'+brl(n.total)+'</div><span class="nf-pill '+c[1]+'"><i></i>'+c[0]+'</span>'+
+        (n.status==='autorizada'?'<button class="nf-bt sm" data-nf="imprimir" data-chave="'+E(n.chave)+'">'+I('impressora',15)+'Imprimir</button><button class="nf-bt sm verm" data-nf="cancelar" data-chave="'+E(n.chave)+'">'+I('proibido',15)+'Cancelar</button>':'')+
+        (n.status==='pendente'?'<button class="nf-bt sm amar" data-nf="consultar" data-chave="'+E(n.chave)+'">'+I('atualizar',15)+'Consultar</button>':'')+
+        (n.motivo&&n.status!=='autorizada'?'<div class="nf-mut" style="flex-basis:100%;font-size:12px;padding-left:48px">'+E(n.motivo)+'</div>':'')+'</div>'; }).join(''); };
+  _nfHtmlConfig=()=>{ const st=this._nfEstado||{}; const c=st.config||{}; const e=c.emit||{}; const f=c.fiscal||{}; const E=this._nfEsc, C=this._nfCampo, I=this._nfI;
     const emp=Component.EMPRESA||{};
-    const btP='background:#26658C;color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit';
-    const btS='border:1px solid #2d4659;background:transparent;color:#e6eef3;border-radius:10px;padding:10px 15px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit';
-    const sec=(t,h)=>'<div style="border:1px solid #23384a;border-radius:14px;padding:16px;margin-bottom:14px"><div style="font-weight:700;margin-bottom:12px">'+t+'</div>'+h+'</div>';
-    const grade=(h,col)=>'<div style="display:grid;grid-template-columns:repeat('+(col||2)+',minmax(0,1fr));gap:12px">'+h+'</div>';
+    const sec=(ic,cor,t,sub,h)=>'<div class="nf-sec"><div class="nf-sech"><div class="nf-ico '+cor+'">'+I(ic,18)+'</div><div><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>'+h+'</div>';
+    const grade=(h,col)=>'<div class="nf-grade" style="grid-template-columns:repeat('+(col||2)+',minmax(0,1fr))">'+h+'</div>';
     const cert=c.certificado;
-    const certTxt=cert&&cert.titular?'<div style="color:#4ade80;margin-bottom:10px;font-size:13px">Cadastrado: '+E(cert.titular)+' · válido até '+E(new Date(cert.validade).toLocaleDateString('pt-BR'))+'</div>':(cert&&cert.erro?'<div style="color:#f3a08c;margin-bottom:10px;font-size:13px">'+E(cert.erro)+'</div>':'<div style="color:#f5c451;margin-bottom:10px;font-size:13px">Nenhum certificado cadastrado.</div>');
+    const dias=cert&&cert.validade?Math.ceil((new Date(cert.validade)-Date.now())/864e5):0;
+    const certTxt=cert&&cert.titular
+      ?'<div class="nf-certok" style="'+(dias<=30?'background:#2e2510;color:#f5c451':'background:#10261b;color:#86efac')+'">'+I(dias<=30?'alerta':'ok',17)+'<div><b>'+E(cert.titular)+'</b><br>Válido até '+E(new Date(cert.validade).toLocaleDateString('pt-BR'))+(dias<=30?' · vence em '+dias+' dias':'')+'</div></div>'
+      :(cert&&cert.erro?'<div class="nf-certok" style="background:#2e1c1a;color:#f3a08c">'+I('erro',17)+'<div>'+E(cert.erro)+'</div></div>':'<div class="nf-certok" style="background:#2e2510;color:#f5c451">'+I('alerta',17)+'<div>Nenhum certificado cadastrado.</div></div>');
     const cscPh=(x)=>x&&x.temToken?'placeholder="•••••• cadastrado (deixe vazio para manter)"':'placeholder="código CSC"';
     const amb=c.ambiente===1?1:2;
-    const radio=(v,rot,sub)=>'<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid '+(amb===v?'#54ACBF':'#2d4659')+';border-radius:11px;padding:11px 13px;cursor:pointer;flex:1"><input type="radio" name="ambiente" value="'+v+'"'+(amb===v?' checked':'')+' style="margin-top:3px"><span><b>'+rot+'</b><br><span style="color:#9fb6c4;font-size:12px">'+sub+'</span></span></label>';
+    const radio=(v,rot,sub)=>'<label class="nf-radio'+(amb===v?' on':'')+'"><input type="radio" name="ambiente" value="'+v+'"'+(amb===v?' checked':'')+' style="margin-top:3px;accent-color:#54ACBF"><span><b>'+rot+'</b><br><span class="nf-mut" style="font-size:12px">'+sub+'</span></span></label>';
     return '<form data-nf-form="salvarConfig">'+
-      sec('Certificado digital A1 (e-CNPJ)', certTxt+grade('<label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9fb6c4;font-weight:600">Arquivo .pfx<input type="file" name="pfx" accept=".pfx,.p12" style="color:#e6eef3;font-size:13px"></label>'+C('Senha do certificado','pfxSenha','','type="password" autocomplete="off"')))+
-      sec('CSC — código de segurança gerado no portal da SEFAZ-SP', grade(C('ID do CSC (produção)','cscId',(c.csc||{}).id||'','inputmode="numeric" placeholder="ex.: 000001"')+C('CSC (produção)','cscToken','','autocomplete="off" '+cscPh(c.csc))+
-        C('ID do CSC (homologação)','cscHId',(c.cscHomolog||{}).id||'','inputmode="numeric"')+C('CSC (homologação)','cscHToken','','autocomplete="off" '+cscPh(c.cscHomolog))))+
-      sec('Empresa (como está na SEFAZ)', grade(C('CNPJ','cnpj',e.cnpj||'','inputmode="numeric"')+C('Inscrição Estadual','ie',e.ie||'','inputmode="numeric"')+C('Razão social','xNome',e.xNome||'')+C('Nome fantasia','xFant',e.xFant||emp.nome||'')+
+      '<div class="nf-sec" id="nf-conx-card">'+this._nfConxCard()+'</div>'+
+      sec('escudo','verde','Certificado digital A1 (e-CNPJ)','Arquivo .pfx da empresa e a senha dele', certTxt+grade(
+        '<label class="nf-campo">'+(cert&&cert.titular?'Trocar arquivo .pfx':'Arquivo .pfx')+'<span class="nf-arq">'+I('arquivo',17)+'<span>Escolher arquivo .pfx</span><input type="file" name="pfx" accept=".pfx,.p12"></span></label>'+
+        C('Senha do certificado','pfxSenha','','type="password" autocomplete="off"')))+
+      sec('chave','amar','CSC — código de segurança do contribuinte','Gerado no portal da SEFAZ-SP: um para teste (homologação) e outro para produção', grade(
+        C('ID do CSC (produção)','cscId',(c.csc||{}).id||'','inputmode="numeric" autocomplete="off" placeholder="ex.: 000001"')+C('CSC (produção)','cscToken','','autocomplete="off" '+cscPh(c.csc))+
+        C('ID do CSC (homologação)','cscHId',(c.cscHomolog||{}).id||'','inputmode="numeric" autocomplete="off" placeholder="ex.: 000001"')+C('CSC (homologação)','cscHToken','','autocomplete="off" '+cscPh(c.cscHomolog))))+
+      sec('predio','','Empresa','Como está cadastrada na SEFAZ', grade(C('CNPJ','cnpj',e.cnpj||'','inputmode="numeric"')+C('Inscrição Estadual','ie',e.ie||'','inputmode="numeric" autocomplete="off"')+C('Razão social','xNome',e.xNome||'')+C('Nome fantasia','xFant',e.xFant||emp.nome||'')+
         C('Rua','xLgr',e.xLgr||'R. Alexandrino Pinto da Silva')+C('Número','nro',e.nro||'262')+C('Complemento','xCpl',e.xCpl||'')+C('Bairro','xBairro',e.xBairro||'Centro')+
-        C('Município','xMun',e.xMun||'Cajamar')+C('Código IBGE do município','cMun',e.cMun||'3509205','inputmode="numeric"')+C('CEP','cep',e.cep||'','inputmode="numeric"')+C('Telefone','fone',e.fone||'1144466187','inputmode="numeric"')+
-        '<label style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9fb6c4;font-weight:600">Regime tributário<select name="crt" style="background:#0b141c;border:1px solid #2d4659;border-radius:9px;padding:9px 11px;color:#e6eef3;font-size:14px;font-family:inherit">'+
-        [['1','Simples Nacional'],['4','Simples Nacional - MEI'],['3','Regime normal']].map(([v,l])=>'<option value="'+v+'"'+(String(e.crt||'1')===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'))+
-      sec('Dados fiscais dos produtos (confirme com o contador)', grade(C('NCM','ncm',f.ncm||'21069090','inputmode="numeric"')+C('CFOP','cfop',f.cfop||'5102','inputmode="numeric"')+C('CSOSN (Simples) / CST','csosn',f.csosn||'102','inputmode="numeric"')+C('Origem','origem',f.origem||'0','inputmode="numeric"')+C('Unidade','unidade',f.unidade||'UN'),3))+
-      sec('Ambiente e numeração', '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">'+radio(2,'Homologação','teste na SEFAZ, sem valor fiscal')+radio(1,'Produção','nota de verdade, vale para o cliente')+'</div>'+
+        C('Município','xMun',e.xMun||'Cajamar')+C('Código IBGE do município','cMun',e.cMun||'3509205','inputmode="numeric"')+C('CEP','cep',e.cep||'','inputmode="numeric" autocomplete="off" placeholder="00000-000"')+C('Telefone','fone',e.fone||'1144466187','inputmode="numeric"')+
+        '<label class="nf-campo">Regime tributário<select name="crt">'+[['1','Simples Nacional'],['4','Simples Nacional - MEI'],['3','Regime normal']].map(([v,l])=>'<option value="'+v+'"'+(String(e.crt||'1')===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label>'))+
+      sec('etiqueta','','Dados fiscais dos produtos','Confirme com o contador', grade(C('NCM','ncm',f.ncm||'21069090','inputmode="numeric"')+C('CFOP','cfop',f.cfop||'5102','inputmode="numeric"')+C('CSOSN (Simples) / CST','csosn',f.csosn||'102','inputmode="numeric"')+C('Origem','origem',f.origem||'0','inputmode="numeric"')+C('Unidade','unidade',f.unidade||'UN'),3))+
+      sec('numero','','Ambiente e numeração','Comece em homologação; troque para produção depois do primeiro teste', '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">'+radio(2,'Homologação','teste na SEFAZ, sem valor fiscal')+radio(1,'Produção','nota de verdade, vale para o cliente')+'</div>'+
         grade(C('Série','serie',c.serie||1,'inputmode="numeric"')+C('Próximo número (deste ambiente)','proximo',c.proximo||1,'inputmode="numeric"')))+
-      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" style="'+btP+'">Salvar configuração</button><button type="button" data-nf="testar" style="'+btS+'">Testar conexão com a SEFAZ</button>'+(st.online?'':'<button type="button" data-nf="trocarSenha" style="'+btS+'">Trocar senha da guia</button>')+'</div></form>'; };
+      '<div class="nf-barra"><button type="submit" class="nf-bt pri">'+I('salvar',17)+'Salvar configuração</button>'+(st.online?'':'<button type="button" class="nf-bt" data-nf="trocarSenha">'+I('cadeado',16)+'Trocar senha da guia</button>')+'</div></form>'; };
   _nfLerArquivo=(file)=>new Promise((ok,erro)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result||'')); r.onerror=()=>erro(new Error('Não consegui ler o arquivo do certificado.')); r.readAsDataURL(file); });
   _nfAcao=async(acao,el)=>{
     const so=(v)=>String(v==null?'':v).replace(/[^0-9]/g,'');
     try{
       if(acao==='fechar') return this.fecharNotaFiscal();
+      if(acao==='recarregar') return this._nfCarregar();
       if(acao==='aba'){ this._nfAba=el.dataset.aba; this._nfAbaEscolhida=true; this._nfErro=''; this._nfVenda=null; this._nfResultado=null; if(this._nfAba==='notas') await this._nfCarregarNotas(); return this._nfDesenhar(); }
       if(acao==='bloquear'){ try{ await this._nf('POST','/nfce/sair',{}); }catch(e){} this._nfSessao=''; this._nfErro=''; return this._nfCarregar(); }
       if(acao==='criarSenha'||acao==='entrar'){
@@ -7553,9 +7676,8 @@ class Component extends DCLogic {
       if(acao==='testar'){ const f=el.form, arq=f&&f.elements.pfx&&f.elements.pfx.files&&f.elements.pfx.files[0];
         // certificado escolhido e ainda não salvo: salva antes de testar
         if(arq){ this._nfErro=''; await this._nfAcao('salvarConfig',f); if(this._nfErro) return; }
-        this.showToast('Testando a conexão com a SEFAZ…');
-        const j=await this._nf('POST','/nfce/testar',{});
-        this.showToast(j.ok?'SEFAZ respondeu: '+j.xMotivo+' ('+(j.ambiente===1?'produção':'homologação')+').':'SEFAZ: '+j.cStat+' — '+j.xMotivo, 8000); return; }
+        const t=await this._nfTestar();
+        this.showToast(t.estado==='ok'?'SEFAZ respondeu: '+t.msg+' ('+(t.amb===1?'produção':'homologação')+').':'SEFAZ: '+t.msg, 8000); return; }
       if(acao==='escolher'){ const o=(this.state.orders||[]).find(x=>String(x.dbId)===String(el.dataset.pedido)); if(!o) return;
         const cliente=o.waClient||(this.clientName(o.clientId)!=='—'?this.clientName(o.clientId):this.clientName(o.empresaId));
         this._nfVenda={ pedido:o, cliente, pagamento:o.payment||'dinheiro', itens:null }; this._nfErro=''; this._nfDesenhar();
