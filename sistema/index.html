@@ -4459,12 +4459,17 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
           <sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
             <div style="font-size:13px;color:#847a6e;margin-bottom:4px">Para: {{ waName }} · <span style="font-family:'Space Mono',monospace">{{ waPhone }}</span></div>
-            <textarea readonly="" rows="12" style="width:100%;padding:14px;border:1px solid var(--border-input);border-radius:11px;font-size:13px;line-height:1.5;background:var(--bg-card);color:var(--text-primary);font-family:'Space Mono',monospace;resize:vertical;white-space:pre-wrap">{{ waMsg }}</textarea>
+            <textarea readonly="" rows="14" value="{{ waMsg }}" style="width:100%;padding:14px;border:1px solid var(--border-input);border-radius:11px;font-size:13px;line-height:1.5;background:var(--bg-card);color:var(--text-primary);font-family:'Space Mono',monospace;resize:vertical;white-space:pre-wrap"></textarea>
             <div style="display:flex;gap:10px;margin-top:14px">
               <button onclick="{{ copyWaMsg }}" style="flex:1;background:#eef1ec;color:#3f7d5c;border:none;border-radius:10px;padding:13px;font-weight:600;cursor:pointer;font-size:14px">Copiar mensagem</button>
               <button onclick="{{ openWaLink }}" style="flex:1.3;background:#25623f;color:#fff;border:none;border-radius:10px;padding:13px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0112 4zm4.5 9.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.3 7.3 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3.2-.4a.4.4 0 000-.4l-.8-1.9c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 5 5 0 001 2.6 11 11 0 004.4 3.9c.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.6z"></path></svg>Abrir WhatsApp</button>
             </div>
-            <div style="margin-top:10px;font-size:12px;color:#9a9084;text-align:center">Abre o WhatsApp Web/app em nova aba com a mensagem pronta.</div>
+            <sc-if value="{{ waPodeEnviarPdf }}" hint-placeholder-val="{{ false }}"><button onclick="{{ enviarCobrancaPdf }}" style="width:100%;margin-top:10px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:13px;font-weight:700;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6 M12 18v-6 M9 15l3 3 3-3"></path></svg>{{ waBtEnviarPdf }}</button></sc-if>
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button onclick="{{ baixarExtratoPdf }}" style="flex:1;background:var(--bg-card);color:#b0563f;border:1px solid #e3c2b6;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6 M12 18v-6 M9 15l3 3 3-3"></path></svg>Baixar PDF</button>
+              <sc-if value="{{ waPodeCompartilhar }}" hint-placeholder-val="{{ false }}"><button onclick="{{ compartilharExtratoPdf }}" style="flex:1;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-card);border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8 M16 6l-4-4-4 4 M12 2v13"></path></svg>Compartilhar PDF</button></sc-if>
+            </div>
+            <div style="margin-top:10px;font-size:12px;color:#9a9084;text-align:center;line-height:1.5">{{ waDicaPdf }}</div>
           </sc-if>
 
           <sc-if value="{{ isStatement }}" hint-placeholder-val="{{ false }}">
@@ -4478,11 +4483,26 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
                 <div style="text-align:right;font-size:12px;color:#5f574d;line-height:1.6"><div style="font-family:'Space Mono',monospace">{{ stmtPhone }}</div><div>{{ stmtEmail }}</div></div>
               </div>
               <div style="padding:6px 22px 10px">
+                <sc-if value="{{ stmtCarregando }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 0 2px;font-size:12px;color:#9a9084">Carregando os itens de cada compra…</div></sc-if>
                 <sc-for list="{{ stmtRows }}" as="r" hint-placeholder-count="3">
-                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-soft)"><div><div style="font-size:14px;font-weight:500">{{ r.items }}</div><div style="font-size:12px;color:#9a9084;font-family:'Space Mono',monospace">{{ r.date }}</div></div><div style="font-family:'Space Mono',monospace;font-size:14px">{{ r.totalFmt }}</div></div>
+                  <div style="padding:12px 0;border-bottom:1px solid var(--border-soft)">
+                    <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><div style="min-width:0"><div style="font-size:14px;font-weight:600">{{ r.items }}</div><div style="font-size:12px;color:#9a9084;margin-top:1px">{{ r.date }}</div></div><div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;white-space:nowrap">{{ r.totalFmt }}</div></div>
+                    <sc-if value="{{ r.temItens }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top:8px;padding:6px 11px;border-radius:9px;background:var(--bg-tablehead)">
+                        <sc-for list="{{ r.itensList }}" as="i" hint-placeholder-count="2">
+                          <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;color:#5f574d"><span style="min-width:0">{{ i.linha }} <span style="color:#9a9084;font-size:11.5px">{{ i.vuFmt }}</span></span><span style="font-family:'Space Mono',monospace;white-space:nowrap">{{ i.vtFmt }}</span></div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
                 </sc-for>
                 <sc-if value="{{ stmtEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 0;color:#9a9084;font-size:13px">Sem compras em aberto.</div></sc-if>
               </div>
+              <sc-if value="{{ stmtTemResumo }}" hint-placeholder-val="{{ false }}"><div style="padding:4px 22px 12px;font-size:13px;color:#5f574d;line-height:1.9">
+                <div style="display:flex;justify-content:space-between"><span>{{ stmtQtdLabel }}</span><span style="font-family:'Space Mono',monospace">{{ stmtSubFmt }}</span></div>
+                <sc-if value="{{ stmtTemAbat }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;color:#3f7d5c"><span>Já pago</span><span style="font-family:'Space Mono',monospace">{{ stmtAbatFmt }}</span></div></sc-if>
+                <sc-if value="{{ stmtTemUltPag }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;color:#9a9084;font-size:12px"><span>Último pagamento</span><span>{{ stmtUltPag }}</span></div></sc-if>
+              </div></sc-if>
               <div style="background:var(--bg-tablehead);padding:16px 22px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:13px;font-weight:600;color:#5f574d;text-transform:uppercase;letter-spacing:.05em">Total a pagar</div><div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:#26658C">{{ stmtBalance }}</div></div>
             </div>
             <div style="display:flex;gap:10px;margin-top:18px"><button onclick="{{ payCurrent }}" style="flex:1;background:#eef1ec;color:#3f7d5c;border:none;border-radius:10px;padding:13px;font-weight:600;cursor:pointer;font-size:14px">Registrar pagamento</button><button onclick="{{ chargeCurrent }}" style="flex:1.4;background:#25623f;color:#fff;border:none;border-radius:10px;padding:13px;font-weight:600;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.4A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0112 4zm4.5 9.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.3 7.3 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3.2-.4a.4.4 0 000-.4l-.8-1.9c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 5 5 0 001 2.6 11 11 0 004.4 3.9c.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.6z"></path></svg>Cobrar por WhatsApp</button></div>
@@ -4490,6 +4510,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
               <button onclick="{{ printExtrato58 }}" style="flex:1.6;background:#26658C;color:#fff;border:1px solid #26658C;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7 M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2 M6 14h12v8H6z"></path></svg>Imprimir extrato · 58mm</button>
               <button onclick="{{ printExtrato80 }}" style="flex:1;background:var(--bg-accent-soft);color:var(--text-primary);border:1px solid var(--border-card);border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:13.5px">80mm</button>
             </div>
+            <button onclick="{{ baixarExtratoPdf }}" style="width:100%;margin-top:10px;background:var(--bg-card);color:#b0563f;border:1px solid #e3c2b6;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6 M12 18v-6 M9 15l3 3 3-3"></path></svg>Baixar extrato em PDF</button>
             <div style="margin-top:9px;font-size:12px;color:#847a6e;text-align:center;line-height:1.5">Impressão: <b>{{ printModeLabel }}</b> · <span role="button" tabindex="0" onclick="{{ togglePrintMode }}" style="color:#26658C;font-weight:700;text-decoration:underline;cursor:pointer">alterar</span><sc-if value="{{ isModoDireta }}" hint-placeholder-val="{{ true }}"> · <span role="button" tabindex="0" onclick="{{ trocarTermica }}" style="color:#26658C;font-weight:700;text-decoration:underline;cursor:pointer">trocar impressora Bluetooth</span></sc-if></div>
             <sc-if value="{{ stmtNoPhone }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-size:12px;color:#b0563f;text-align:center">Cliente sem WhatsApp — cadastre o número para cobrar.</div></sc-if>
           </sc-if>
@@ -9024,28 +9045,126 @@ class Component extends DCLogic {
     if(!this._demo&&saldo>0) try{
       const { data, error } = await sb.from('rest_crediario_lancamentos').select('valor,descricao,data,created_at').eq(emp?'empresa_id':'cliente_id', c.id).eq('tipo','debito').order('created_at',{ascending:false}).limit(400);
       if(!error&&data){ linhas=[]; let soma=0;
-        for(const l of data){ if(soma>=saldo-0.004) break; const v=Number(l.valor)||0; soma=Math.round((soma+v)*100)/100; linhas.unshift({ dt:l.created_at||l.data, d:limpa(l.descricao), v }); }
+        for(const l of data){ if(soma>=saldo-0.004) break; const v=Number(l.valor)||0; soma=Math.round((soma+v)*100)/100; linhas.unshift({ dt:l.created_at||l.data, d:limpa(l.descricao), v, ref:(/^(?:Caixa|Pedido)\s+(#?[\w-]+):/i.exec(String(l.descricao||''))||[])[1]||'' }); }
         abat=Math.round((soma-saldo)*100)/100; } }catch(e){ console.error(e); linhas=null; abat=0; }
-    if(!linhas) linhas=saldo>0?s.orders.filter(o=>(emp?o.empresaId===c.id:o.clientId===c.id)&&o.payment==='crediario').map(o=>({ dt:o.criado||o.iso, d:o.items, v:o.total })).reverse():[];
-    return { linhas, abat };
+    if(!linhas) linhas=saldo>0?s.orders.filter(o=>(emp?o.empresaId===c.id:o.clientId===c.id)&&o.payment==='crediario').map(o=>({ dt:o.criado||o.iso, d:o.items, v:o.total, ref:o.id })).reverse():[];
+    await this._extratoItens(c,linhas);
+    let ultimoPag=null;
+    if(!this._demo) try{ const { data }=await sb.from('rest_crediario_lancamentos').select('valor,data,created_at').eq(emp?'empresa_id':'cliente_id', c.id).eq('tipo','pagamento').order('created_at',{ascending:false}).limit(1);
+      if(data&&data[0]) ultimoPag={ dt:data[0].created_at||data[0].data, v:Number(data[0].valor)||0 }; }catch(e){}
+    return { linhas, abat, ultimoPag };
   }
   async buildStatementMsg(c){
-    const dm=(d)=>this._dm(d);
-    const { linhas, abat } = await this._extratoLinhas(c);
-    const mes=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
-    let m='*Pratto di Casa* — Comida caseira\n';
-    m+='Extrato de crediário • '+mes+'\n';
-    m+='━━━━━━━━━━━━━━━\n';
-    m+='Cliente: '+c.name+'\n\n';
-    if(linhas.length){ linhas.forEach(l=>{ const d=dm(l.dt); m+='• '+(d?'*'+d+'* — ':'')+l.d+' — '+this.brl(l.v)+'\n'; });
-      if(abat>0.004) m+='• Já pago — − '+this.brl(abat)+'\n'; }
-    else { m+='Sem compras em aberto.\n'; }
-    m+='━━━━━━━━━━━━━━━\n';
-    m+='*Total a pagar: '+this.brl(c.balance)+'*\n\n';
-    m+='Pagamento via PIX (CNPJ): 47.765.501/0001-22\n';
-    m+='Obrigado pela preferência!';
+    const { linhas, abat, ultimoPag } = await this._extratoLinhas(c);
+    const R=(v)=>this.brl(v), mes=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+    const topo='*Pratto di Casa* — Comida caseira\nExtrato de crediário • '+mes+'\n━━━━━━━━━━━━━━━\nCliente: *'+c.name+'*\n\n';
+    const sub=linhas.reduce((t,l)=>t+(Number(l.v)||0),0);
+    const fim=(nota)=>'━━━━━━━━━━━━━━━\n'+(linhas.length?'Compras em aberto ('+linhas.length+'): '+R(sub)+'\n'+(abat>0.004?'Já pago: − '+R(abat)+'\n':''):'')+
+      '*Total a pagar: '+R(c.balance)+'*\n'+(ultimoPag?'Último pagamento: '+this._dm(ultimoPag.dt)+' — '+R(ultimoPag.v)+'\n':'')+
+      '\nPagamento via PIX (CNPJ): 47.765.501/0001-22\n'+(nota?nota+'\n':'')+'Obrigado pela preferência!';
+    const linha=(l,det)=>{ const q=this._extratoQuando(l); return '• '+(q?'*'+q+'* — ':'')+this._extratoTitulo(l)+(l.quem?' ('+l.quem+')':'')+' — *'+R(l.v)+'*\n'+
+      (det&&l.itens&&l.itens.length?l.itens.map(i=>'    '+i.q+'× '+i.d+' — '+R(i.vt)).join('\n')+'\n':''); };
+    if(!linhas.length) return topo+'Sem compras em aberto.\n\n'+fim();
+    let m=topo+linhas.map(l=>linha(l,true)).join('')+'\n'+fim();
+    if(m.length<=3800) return m;
+    // muitas compras: só o resumo de cada uma; os itens ficam no PDF
+    let lista=linhas, cortadas=0;
+    const monta=()=>topo+(cortadas?'… e mais '+cortadas+' compra(s) anteriores\n':'')+lista.map(l=>linha(l,false)).join('')+'\n'+fim('Os itens de cada compra estão no PDF do extrato.');
+    m=monta(); while(m.length>3800&&lista.length>5){ lista=lista.slice(1); cortadas++; m=monta(); }
     return m;
   }
+  // itens de cada compra do extrato: liga "Caixa #02018:" / "Pedido S-5515E3:" ao pedido e aos itens dele
+  async _extratoItens(c,linhas){
+    const refs=[...new Set(linhas.map(l=>l.ref).filter(Boolean))]; if(!refs.length||this._demo) return;
+    const emp=c.type==='Empresa', em=(a,n)=>{ const r=[]; for(let i=0;i<a.length;i+=n) r.push(a.slice(i,i+n)); return r; };
+    try{
+      let peds=[];
+      for(const g of em(refs,80)){ const { data, error }=await sb.from('rest_pedidos').select('id,numero_ref,cliente_id,nome_cliente,created_at').eq(emp?'empresa_id':'cliente_id',c.id).in('numero_ref',g).limit(1000); if(error) throw error; peds=peds.concat(data||[]); }
+      if(!peds.length) return;
+      const porPed={};
+      for(const g of em(peds.map(p=>p.id),80)){ const { data, error }=await sb.from('rest_pedido_itens').select('pedido_id,descricao,quantidade,valor_unitario,valor_total,created_at').in('pedido_id',g).order('created_at').limit(5000); if(error) throw error; (data||[]).forEach(i=>(porPed[i.pedido_id]=porPed[i.pedido_id]||[]).push(i)); }
+      for(const l of linhas){ if(!l.ref) continue;
+        const t=new Date(l.dt).getTime(), cand=peds.filter(p=>p.numero_ref===l.ref).sort((a,b)=>Math.abs(new Date(a.created_at)-t)-Math.abs(new Date(b.created_at)-t)); const p=cand[0]; if(!p) continue;
+        l.itens=(porPed[p.id]||[]).map(i=>{ const q=Number(i.quantidade)||1, vt=Math.round((Number(i.valor_total)||(Number(i.valor_unitario)||0)*q)*100)/100;
+          return { d:String(i.descricao||'').replace(/\s*·\s*comanda 0+(?!\d)/i,'').trim()||'Item', q, vu:q?vt/q:vt, vt }; });
+        if(emp){ const n=p.cliente_id?this.clientName(p.cliente_id):'—'; l.quem=n!=='—'?n:(p.nome_cliente||''); } }
+    }catch(e){ console.error('[extrato] itens', e); } }
+  _extratoTitulo(l){ return l.itens&&l.itens.length?('Compra'+(l.ref?' '+l.ref:'')):l.d; }
+  _extratoQuando(l){ const x=new Date(l.dt); const h=isNaN(x)||/^\d{4}-\d{2}-\d{2}$/.test(String(l.dt))?'':' · '+x.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); return this._dm(l.dt)+h; }
+  _extratoNome(c){ const mes=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'}); return ('Extrato '+c.name+' '+mes).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w ()-]/g,'').trim().replace(/\s+/g,'-')+'.pdf'; }
+  // PDF do extrato (A4), gerado no navegador
+  async _extratoPdf(c){
+    const ext=await this._extratoLinhas(c);
+    let J; try{ J=(await import('https://esm.sh/jspdf@2.5.2')).jsPDF; }catch(e){ throw new Error('Não consegui carregar o gerador de PDF. Confira a internet.'); }
+    const doc=new J({unit:'mm',format:'a4'}), W=210, M=15, AZ=[38,101,140];
+    const T=(s)=>String(s==null?'':s).replace(/−/g,'-').replace(/[^\x00-\xFF–—•…‘’“”]/g,'');
+    const R=(v)=>T(this.brl(v)), mes=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+    const fone=this.onlyDigits(c.phone), foneF=fone.length>=10?'('+fone.slice(-11,-9)+') '+fone.slice(-9,-4)+'-'+fone.slice(-4):'';
+    let y=0;
+    const cab=()=>{ doc.setFillColor(...AZ); doc.rect(0,0,W,32,'F'); doc.setTextColor(255);
+      doc.setFont('times','bold'); doc.setFontSize(22); doc.text('Pratto di Casa',M,15);
+      doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(200,228,235); doc.text(T('Comida caseira · Cajamar/SP · (11) 4446-6187 · CNPJ 47.765.501/0001-22'),M,22);
+      doc.setFontSize(8); doc.text('EXTRATO DE CREDIÁRIO',W-M,13,{align:'right'}); doc.setTextColor(255); doc.setFontSize(12); doc.setFont('helvetica','bold'); doc.text(T(mes.charAt(0).toUpperCase()+mes.slice(1)),W-M,20,{align:'right'});
+      y=40; };
+    const cabTabela=()=>{ doc.setFillColor(238,243,246); doc.rect(M,y,W-2*M,7,'F'); doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(95,87,77);
+      doc.text('DATA',M+2,y+4.8); doc.text(T('DESCRIÇÃO'),M+30,y+4.8); doc.text('QTD',W-M-62,y+4.8,{align:'right'}); doc.text(T('UNITÁRIO'),W-M-34,y+4.8,{align:'right'}); doc.text('TOTAL',W-M-2,y+4.8,{align:'right'}); y+=12; };
+    const quebra=(alt)=>{ if(y+alt>277){ doc.addPage(); cab(); cabTabela(); } };
+    cab();
+    // cliente
+    doc.setTextColor(150,140,128); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.text('CLIENTE',M,y); doc.text('EMITIDO EM',W-M,y,{align:'right'});
+    doc.setTextColor(30,30,30); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.text(T(c.name),M,y+6);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.text(T(new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})),W-M,y+6,{align:'right'});
+    doc.setFontSize(9); doc.setTextColor(120,112,102); doc.text(T([this.typeLabel(c.type),foneF].filter(Boolean).join(' · ')),M,y+11.5);
+    y+=19; doc.setDrawColor(225,220,212); doc.line(M,y-3,W-M,y-3);
+    cabTabela();
+    const linhas=ext.linhas||[];
+    if(!linhas.length){ doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(120,112,102); doc.text('Sem compras em aberto.',M+2,y+2); y+=8; }
+    for(const l of linhas){
+      const tit=T(this._extratoTitulo(l)+(l.quem?' · consumo de '+l.quem:'')), tl=doc.splitTextToSize(tit,W-2*M-62);
+      quebra(tl.length*4.6+4);
+      doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.setTextColor(30,30,30);
+      doc.text(T(this._extratoQuando(l)),M+2,y); doc.text(tl,M+30,y); doc.text(R(l.v),W-M-2,y,{align:'right'});
+      y+=tl.length*4.6;
+      doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(95,87,77);
+      for(const i of (l.itens||[])){ const dl=doc.splitTextToSize(T(i.d),W-2*M-100); quebra(dl.length*4+1);
+        doc.text(dl,M+33,y); doc.text(String(i.q),W-M-62,y,{align:'right'}); doc.text(R(i.vu),W-M-34,y,{align:'right'}); doc.text(R(i.vt),W-M-2,y,{align:'right'}); y+=dl.length*4; }
+      y+=1.5; doc.setDrawColor(235,231,224); doc.line(M,y,W-M,y); y+=5; }
+    // resumo
+    const sub=linhas.reduce((a,l)=>a+(Number(l.v)||0),0);
+    quebra(46); y+=2;
+    const bx=W-M-88; doc.setFillColor(246,248,249); doc.roundedRect(bx,y,88,ext.abat>0.004?30:24,2,2,'F');
+    let yy=y+7; doc.setFontSize(9.5); doc.setTextColor(95,87,77); doc.setFont('helvetica','normal');
+    doc.text('Compras em aberto ('+linhas.length+')',bx+5,yy); doc.text(R(sub),W-M-5,yy,{align:'right'}); yy+=6;
+    if(ext.abat>0.004){ doc.text(T('Já pago'),bx+5,yy); doc.text('- '+R(ext.abat),W-M-5,yy,{align:'right'}); yy+=6; }
+    doc.setDrawColor(210,205,198); doc.line(bx+5,yy-2,W-M-5,yy-2); yy+=4;
+    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...AZ); doc.text('TOTAL A PAGAR',bx+5,yy); doc.text(R(c.balance),W-M-5,yy,{align:'right'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(95,87,77);
+    let yl=y+7; doc.text('Pagamento via PIX (CNPJ)',M,yl); doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(30,30,30); doc.text('47.765.501/0001-22',M,yl+5.5);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(95,87,77);
+    if(ext.ultimoPag) doc.text(T('Último pagamento: '+this._dm(ext.ultimoPag.dt)+' · '+this.brl(ext.ultimoPag.v)),M,yl+12);
+    doc.text(T('Obrigado pela preferência!'),M,yl+(ext.ultimoPag?18:12));
+    const n=doc.getNumberOfPages();
+    for(let p=1;p<=n;p++){ doc.setPage(p); doc.setFontSize(7.5); doc.setTextColor(160,152,142); doc.text(T('Pratto di Casa · extrato gerado pelo sistema · página '+p+' de '+n),W/2,290,{align:'center'}); }
+    const blob=doc.output('blob');
+    return { blob, nome:this._extratoNome(c), ext };
+  }
+  _pdfCliente=()=>this.state.clients.find(c=>c.id===this.state.selectedClient);
+  baixarExtratoPdf=async()=>{ const c=this._pdfCliente(); if(!c||this._pdfOcupado) return; this._pdfOcupado=true; this.showToast('Gerando o PDF…');
+    try{ const { blob, nome }=await this._extratoPdf(c); const u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); this.showToast('PDF baixado: '+nome); }
+    catch(e){ this.showToast('Não foi possível gerar o PDF: '+(e.message||e)); } finally{ this._pdfOcupado=false; } };
+  compartilharExtratoPdf=async()=>{ const c=this._pdfCliente(); if(!c||this._pdfOcupado) return; this._pdfOcupado=true;
+    try{ const { blob, nome }=await this._extratoPdf(c); const f=new File([blob],nome,{type:'application/pdf'});
+      await navigator.share({ files:[f], title:'Extrato Pratto di Casa', text:this.state.waMsg||'' }); }
+    catch(e){ if(e&&e.name!=='AbortError') this.showToast('Não foi possível compartilhar: '+(e.message||e)); } finally{ this._pdfOcupado=false; } };
+  _podeCompartilharPdf(){ try{ return !!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})); }catch(e){ return false; } }
+  // envia a mensagem e o PDF pelo WhatsApp do restaurante (programa local deste computador)
+  enviarCobrancaPdf=async()=>{ const c=this._pdfCliente(); if(!c||this.state.waEnviandoPdf) return; this.setState({waEnviandoPdf:true});
+    try{ const { blob, nome }=await this._extratoPdf(c);
+      const dataUrl=await new Promise((ok,erro)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).replace(/^data:[^;]*;/,'data:application/pdf;')); r.onerror=()=>erro(new Error('Não consegui ler o PDF.')); r.readAsDataURL(blob); });
+      await this.waLocal('enviar',{ telefone:c.phone, texto:this.state.waMsg||'' });
+      await this.waLocal('enviar',{ telefone:c.phone, texto:'Extrato em PDF · Pratto di Casa', documento:dataUrl, nomeArquivo:nome });
+      this.setState({waEnviandoPdf:false, modal:null}); this.showToast('Cobrança e PDF enviados pelo WhatsApp para '+c.name+'.'); }
+    catch(e){ this.setState({waEnviandoPdf:false}); this.showToast('Não foi possível enviar: '+(e.message||e)); } };
   chargeClient=async(id)=>{ const c=this.state.clients.find(x=>x.id===id); if(!c) return;
     if(!this.onlyDigits(c.phone)){ this.showToast('Cliente sem WhatsApp cadastrado.'); return; }
     const msg=await this.buildStatementMsg(c);
@@ -10173,8 +10292,12 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
     const stmtKey=sel?sel.id+':'+sel.balance:'', stmtExt=s.stmtExt&&s.stmtExt.key===stmtKey?s.stmtExt:null;
     if(s.modal==='statement'&&sel&&this._stmtKey!==stmtKey){ this._stmtKey=stmtKey; setTimeout(()=>this._extratoLinhas(sel).then(r=>this.setState({stmtExt:{key:stmtKey,...r}})).catch(()=>{}),0); }
     if(s.modal!=='statement') this._stmtKey=null;
-    const stmtRows = !sel ? [] : stmtExt ? [...stmtExt.linhas.map(l=>({items:l.d,date:this._dm(l.dt),totalFmt:brl(l.v)})), ...(stmtExt.abat>0.004?[{items:'Já pago',date:'',totalFmt:'− '+brl(stmtExt.abat)}]:[])]
-      : s.orders.filter(o=>(o.clientId===sel.id||o.empresaId===sel.id)&&o.payment==='crediario').map(o=>({items:o.items,date:o.id,totalFmt:brl(o.total)}));
+    const stmtRows = !sel ? [] : stmtExt ? stmtExt.linhas.map(l=>{ const it=(l.itens||[]).map(i=>({linha:i.q+'× '+i.d, vuFmt:i.q>1?'· '+brl(i.vu)+' cada':'', vtFmt:brl(i.vt)}));
+        return {items:this._extratoTitulo(l), date:[this._extratoQuando(l),l.quem?'consumo de '+l.quem:''].filter(Boolean).join(' · '), totalFmt:brl(l.v), itensList:it, temItens:it.length>0}; })
+      : s.orders.filter(o=>(o.clientId===sel.id||o.empresaId===sel.id)&&o.payment==='crediario').map(o=>({items:o.items,date:o.id,totalFmt:brl(o.total),itensList:[],temItens:false}));
+    const stmtSub=stmtExt?stmtExt.linhas.reduce((t,l)=>t+(Number(l.v)||0),0):0;
+    if(this._podeShare===undefined) this._podeShare=this._podeCompartilharPdf();
+    const waPodeEnviarPdf=!!(s.waLocalToken&&s.waConexao&&s.waConexao.status==='conectado');
     const stk=s.stock.find(x=>x.id===s.selectedStock);
 
     const inp='width:100%;padding:12px 14px;border:1px solid var(--border-input);border-radius:9px;font-size:15px;margin-bottom:14px;background:var(--bg-card);color:var(--text-primary)';
@@ -10276,6 +10399,11 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
       clientOptions:s.clients, motoboyOptions:s.motoboys,
       stmtName:sel?sel.name:'', stmtType:sel?this.typeLabel(sel.type):'', stmtBalance:sel?brl(sel.balance):'', stmtRows, stmtEmpty:stmtRows.length===0, chargeCurrent:sel?()=>this.chargeClient(sel.id):null, payCurrent:sel?()=>this.setState({modal:'payment'}):null,
       stmtPhone:sel?(sel.phone||'—'):'', stmtEmail:sel?(sel.email||'—'):'', stmtNoPhone:sel?!this.onlyDigits(sel.phone):false, stmtMes:new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),
+      stmtCarregando:!!sel&&!stmtExt&&s.modal==='statement', stmtTemResumo:!!stmtExt&&stmtExt.linhas.length>0, stmtQtdLabel:stmtExt?'Compras em aberto ('+stmtExt.linhas.length+')':'', stmtSubFmt:brl(stmtSub),
+      stmtTemAbat:!!stmtExt&&stmtExt.abat>0.004, stmtAbatFmt:stmtExt?'− '+brl(stmtExt.abat):'', stmtTemUltPag:!!(stmtExt&&stmtExt.ultimoPag), stmtUltPag:stmtExt&&stmtExt.ultimoPag?this._dm(stmtExt.ultimoPag.dt)+' · '+brl(stmtExt.ultimoPag.v):'',
+      baixarExtratoPdf:this.baixarExtratoPdf, compartilharExtratoPdf:this.compartilharExtratoPdf, waPodeCompartilhar:this._podeShare, waPodeEnviarPdf, enviarCobrancaPdf:this.enviarCobrancaPdf,
+      waBtEnviarPdf:s.waEnviandoPdf?'Enviando mensagem e PDF…':'Enviar mensagem + PDF pelo WhatsApp do sistema',
+      waDicaPdf:waPodeEnviarPdf?'O botão verde envia direto pelo WhatsApp do restaurante. Abrir WhatsApp leva só o texto; o PDF você anexa.':'Abrir WhatsApp leva só o texto. Para mandar o PDF: Baixar PDF e anexe na conversa'+(this._podeShare?', ou use Compartilhar PDF.':'.'),
       payClientName:sel?sel.name:'', payClientBalance:sel?brl(sel.balance):'',
       baixaProduct:stk?stk.product:'', baixaCurrent:stk?(stk.qty+' '+stk.unit):'',
       submitClient:this.submitClient, submitEmpresa:this.submitEmpresa, submitFuncEmpresa:this.submitFuncEmpresa, submitDoacao:this.submitDoacao,
