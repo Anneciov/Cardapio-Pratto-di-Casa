@@ -8940,8 +8940,11 @@ class Component extends DCLogic {
   addClientBalance=async(clientId, delta)=>{ if(!clientId) return;
     const c=this.state.clients.find(x=>x.id===clientId);
     const table = c && c.type==='Empresa' ? 'rest_empresas' : 'rest_clientes';
-    const current = c ? c.balance : 0;
-    await sb.from(table).update({ saldo_devedor: Math.max(0, current+delta) }).eq('id', clientId); };
+    let current = c ? c.balance : 0;
+    try{ const { data:r, error:e }=await sb.from(table).select('saldo_devedor').eq('id', clientId).single(); if(!e&&r) current=Number(r.saldo_devedor)||0; }catch(e){}
+    const novo=Math.max(0, Math.round((current+delta)*100)/100);
+    await sb.from(table).update({ saldo_devedor: novo }).eq('id', clientId);
+    if(c) c.balance=novo; };
   logCrediario=async(clienteId, empresaId, tipo, valor, descricao)=>{
     await sb.from('rest_crediario_lancamentos').insert({ cliente_id:clienteId, empresa_id:empresaId, tipo, valor, descricao }); };
 
@@ -9204,18 +9207,20 @@ class Component extends DCLogic {
   addCustomOrderItem=()=>{ const n=(this.state.orderCustomName||'').trim(); if(!n){ this.showToast('Informe o nome do item.'); return; } const p=this.num(this.state.orderCustomPrice); this.addOrderItem('custom-'+Date.now(),n,p); this.setState({orderCustomName:'',orderCustomPrice:''}); };
   setOrderPayment=(e)=>this.setState({orderPayment:e.target.value});
 
-  submitOrderDynamic=async()=>{ const s=this.state; if(!s.orderClientId&&s.orderPayment==='crediario'){ this.showToast('Para lançar no crediário, escolha o cliente.'); return; } if(!s.orderItems.length){ this.showToast('Adicione ao menos um item.'); return; }
+  submitOrderDynamic=async()=>{ if(this._lancandoPedido) return; this._lancandoPedido=true; try{ await this._submitOrderDynamic(); } finally{ this._lancandoPedido=false; } };
+  _submitOrderDynamic=async()=>{ const s=this.state; if(!s.orderClientId&&s.orderPayment==='crediario'){ this.showToast('Para lançar no crediário, escolha o cliente.'); return; } if(!s.orderItems.length){ this.showToast('Adicione ao menos um item.'); return; }
     const total=s.orderItems.reduce((a,i)=>a+i.price*i.qty,0); const pay=s.orderPayment; const cid=s.orderClientId;
     const c=s.clients.find(x=>x.id===cid); const isEmp=c&&c.type==='Empresa', kc=this._contaCred(c);
+    const ref=this.nextNumeroRef();
     const { data: pedido, error } = await sb.from('rest_pedidos').insert({
-      numero_ref:this.nextNumeroRef(), cliente_id:c?kc.cliente_id:null, empresa_id:c?kc.empresa_id:null,
+      numero_ref:ref, cliente_id:c?kc.cliente_id:null, empresa_id:c?kc.empresa_id:null,
       origem:'manual', status:'aberto', total, forma_pagamento:pay,
     }).select('id').single();
     if(error){ this.showToast('Erro: '+error.message); return; }
     for(const it of s.orderItems){
       await sb.from('rest_pedido_itens').insert({ pedido_id:pedido.id, descricao:it.name, quantidade:it.qty, valor_unitario:it.price, valor_total:it.price*it.qty });
     }
-    if(pay==='crediario'){ await this.addClientBalance(kc.quem?kc.quem.id:cid, total); await this.logCrediario(kc.cliente_id, kc.empresa_id, 'debito', total, 'Pedido '+(s.orderItems.map(i=>i.name).join(', '))); }
+    if(pay==='crediario'){ await this.addClientBalance(kc.quem?kc.quem.id:cid, total); await this.logCrediario(kc.cliente_id, kc.empresa_id, 'debito', total, 'Pedido '+ref+': '+(s.orderItems.map(i=>i.name).join(', '))); }
     this.setState({ modal:null, orderClientSearch:'', orderClientId:null, orderItems:[], orderCustomName:'', orderCustomPrice:'' });
     this.showToast(pay==='crediario'?'Pedido lançado no crediário do cliente.':'Pedido lançado.');
     this.loadPedidos(); this.loadClientesEmpresas(); if(pay==='crediario') this.loadCrediarioHistory(); };
@@ -9418,7 +9423,11 @@ class Component extends DCLogic {
     if(o.payment==='crediario'&&(o.origem!=='site'||o.clientId)&&(o.clientId||o.empresaId)){ await this.addClientBalance(o.empresaId||o.clientId, -(o.total||0)); // pedido do site (convênio) não mexe no saldo
       try{ const nr=String(ref).replace(/^#/,''), col=o.clientId?'cliente_id':'empresa_id', rx=new RegExp('#'+nr.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?!\\d)');
         const { data:ls } = await sb.from('rest_crediario_lancamentos').select('id,descricao').eq(col, o.clientId||o.empresaId).eq('tipo','debito').ilike('descricao','%#'+nr+'%');
-        const ids=(ls||[]).filter(l=>rx.test(l.descricao||'')).map(l=>l.id); if(ids.length) await sb.from('rest_crediario_lancamentos').delete().in('id',ids);
+        let ids=(ls||[]).filter(l=>rx.test(l.descricao||'')).map(l=>l.id);
+        if(!ids.length&&o.criado){ const t=new Date(o.criado).getTime(), de=new Date(t-120000).toISOString(), ate=new Date(t+120000).toISOString();
+          const { data:lv } = await sb.from('rest_crediario_lancamentos').select('id,descricao,valor,created_at').eq(col, o.clientId||o.empresaId).eq('tipo','debito').eq('valor',o.total||0).gte('created_at',de).lte('created_at',ate);
+          const l=(lv||[]).filter(x=>!/#\w/.test(x.descricao||'')).sort((a,b)=>Math.abs(new Date(a.created_at)-t)-Math.abs(new Date(b.created_at)-t))[0]; if(l) ids=[l.id]; }
+        if(ids.length) await sb.from('rest_crediario_lancamentos').delete().in('id',ids);
         if(this.loadCrediarioHistory) this.loadCrediarioHistory(); }catch(e){ console.error(e); } }
     this.setState({ pedidoDetalhe:null }); this.showToast('Pedido '+ref+' excluído.'); this.loadPedidos(); this.loadClientesEmpresas(); };
   removeBalcao=async(o)=>{
