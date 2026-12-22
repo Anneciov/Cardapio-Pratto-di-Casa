@@ -2860,7 +2860,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
           <div class="pdc-auth-info">{{ signupSlotsMsg }}</div>
           <form onsubmit="{{ doSignup }}">
             <label class="pdc-auth-campo"><span>Nome</span><input name="name" required="" autocomplete="name" placeholder="Seu nome"></label>
-            <label class="pdc-auth-campo"><span>E-mail</span><input name="email" type="email" required="" autocomplete="email" placeholder="voce@email.com"></label>
+            <label class="pdc-auth-campo"><span>E-mail</span><input name="email" type="email" required="" autocomplete="email" placeholder="o e-mail que recebeu o convite"></label>
+            <label class="pdc-auth-campo"><span>Código do convite</span><input name="convite" required="" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Ex.: K7MP4QXA" style="text-transform:uppercase;letter-spacing:3px;font-family:'Space Mono',monospace"></label>
             <div class="pdc-auth-campo"><label for="pdc-senha-cad">Senha</label><div class="pdc-auth-senha"><input id="pdc-senha-cad" name="password" type="{{ senhaTipo }}" required="" minlength="6" autocomplete="new-password" placeholder="mínimo 6 caracteres"><button type="button" class="pdc-auth-olho" onclick="{{ toggleVerSenha }}" aria-label="{{ verSenhaLabel }}" aria-pressed="{{ verSenhaPressed }}" title="{{ verSenhaLabel }}"><sc-if value="{{ verSenhaOff }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></sc-if><sc-if value="{{ verSenhaOn }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 5.2A9.8 9.8 0 0112 5c6.4 0 10 7 10 7a17.6 17.6 0 01-2.7 3.6M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2M3 3l18 18"/></svg></sc-if></button></div></div>
             <sc-if value="{{ signupError }}" hint-placeholder-val="{{ false }}"><div class="pdc-auth-msg err">{{ signupError }}</div></sc-if>
             <sc-if value="{{ signupSuccess }}" hint-placeholder-val="{{ false }}"><div class="pdc-auth-msg ok">{{ signupSuccess }}</div></sc-if>
@@ -2913,6 +2914,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
         <div onclick="{{ fechIr }}" class="{{ fechCls }}" title="{{ fechTitulo }}" role="{{ fechRole }}" style="margin-top:10px;padding-top:10px;border-top:1px solid #0a3a5f">{{ fechRotulo }} · <span class="fech-data" style="color:#b3d6de;font-family:'Space Mono',monospace">{{ closingDate }}</span><sc-if value="{{ fechAlerta }}" hint-placeholder-val="{{ false }}"><div class="fech-aviso">{{ fechAviso }}</div></sc-if></div>
         <div style="margin-top:10px;padding-top:10px;border-top:1px solid #0a3a5f;display:flex;align-items:center;gap:8px">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ userEmail }}</span>
+          <sc-if value="{{ mostrarEquipe }}" hint-placeholder-val="{{ false }}"><button type="button" onclick="{{ abrirEquipe }}" title="Equipe e convites" style="background:none;border:1px solid #145079;color:#b3d6de;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;flex-shrink:0">Equipe</button></sc-if>
           <button onclick="{{ doLogout }}" style="background:none;border:1px solid #145079;color:#b3d6de;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;flex-shrink:0">Sair</button>
         </div>
       </div>
@@ -6077,8 +6079,9 @@ class Component extends DCLogic {
     if (!sb) { this.setState({ signupError: 'Não foi possível carregar a biblioteca do Supabase. Verifique sua conexão e recarregue a página.', signupLoading: false }); return; }
     const { data: slots } = await sb.rpc('rest_staff_slots_remaining');
     if (!slots || slots <= 0) { this.setState({ signupError: 'O cadastro de novas contas está fechado. Fale com o administrador.', signupLoading: false, signupSlots: 0 }); return; }
-    const { data, error } = await sb.auth.signUp({ email: f.email.value, password: f.password.value, options: { data: { nome: f.name.value } } });
-    if (error) { this.setState({ signupError: 'Erro ao criar conta: ' + error.message, signupLoading: false }); return; }
+    const { data, error } = await sb.auth.signUp({ email: f.email.value, password: f.password.value, options: { data: { nome: f.name.value, convite: String(f.convite.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'') } } });
+    if (error) { const conv=/database error|convite|saving new user/i.test(error.message||''), reg=/already|registered|existe/i.test(error.message||'');
+      this.setState({ signupError: conv ? 'Convite inválido, vencido ou já usado. Confira o e-mail e o código que o administrador mandou.' : (reg ? 'Esse e-mail já tem conta. Use a aba Entrar.' : 'Erro ao criar conta: ' + error.message), signupLoading: false }); return; }
     if (data.session) {
       this.setState({ authed: true, userEmail: data.user.email, signupLoading: false, signupMode: false });
       this.loadAll(); this.startWhatsappPolling();
@@ -8927,11 +8930,11 @@ class Component extends DCLogic {
 
   /* ================= IMPRESSÃO DO EXTRATO ================= */
   printExtrato=async(width)=>{ const sel=this.state.clients.find(c=>c.id===this.state.selectedClient); if(!sel) return; const wmm=(width==='58')?'58mm':'80mm';
-    const ext=await this._extratoLinhas(sel), R=(x)=>this.brl(x), E=(x)=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const ext=await this._extratoLinhas(sel), R=(x)=>this.brl(x), E=(x)=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const mes=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
     if(this.state.printMode==='direta') return this.printExtratoDireta(sel,ext,width);
     const emp=Component.EMPRESA; const hr='<div style="border-top:1px dashed #000;margin:6px 0"></div>';
-    const q=await this._qr(sel.name+' · extrato'); const qrImg=q?'<div style="text-align:center;margin:8px 0"><img src="'+q+'" style="width:110px;height:110px"><div style="font-size:10px;margin-top:2px">'+sel.name+'</div></div>':'';
+    const q=await this._qr(sel.name+' · extrato'); const qrImg=q?'<div style="text-align:center;margin:8px 0"><img src="'+q+'" style="width:110px;height:110px"><div style="font-size:10px;margin-top:2px">'+E(sel.name)+'</div></div>':'';
     const body='<div style="text-align:center"><div style="font-weight:700;font-size:15px">'+emp.nome+'</div><div style="font-size:10px;line-height:1.3">'+emp.endereco+'</div><div style="font-size:10px">WhatsApp '+emp.whatsapp+'</div></div>'+hr+
       '<div style="text-align:center;font-weight:700;font-size:12px;letter-spacing:.1em">EXTRATO DE CREDIÁRIO</div><div style="text-align:center;font-size:10px;text-transform:capitalize">'+E(mes)+'</div>'+hr+
       '<div style="font-size:11px">Cliente: <b>'+E(sel.name)+'</b></div><div style="font-size:10px">'+this.typeLabel(sel.type)+' · emitido em '+new Date().toLocaleDateString('pt-BR')+'</div>'+hr+
@@ -9447,6 +9450,56 @@ class Component extends DCLogic {
     if(o.payment==='crediario'){ await this.addClientBalance(o.clientId||o.empresaId, -o.total); }
     this.showToast('Pedido removido.');
     this.loadPedidos(); this.loadClientesEmpresas(); };
+
+  // ── Equipe e convites (só administrador): o cadastro só passa com e-mail + código gerado aqui ──
+  abrirEquipe=async()=>{ const ant=document.getElementById('pdc-eq'); if(ant) ant.remove();
+    const E=(x)=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    if(!document.getElementById('pdc-eq-css')){ const st=document.createElement('style'); st.id='pdc-eq-css'; st.textContent=
+      '.eq-fundo{position:fixed;inset:0;z-index:99990;background:rgba(2,10,20,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:eqIn .18s ease-out}'+
+      '@keyframes eqIn{from{opacity:0}}'+
+      '.eq{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-card);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55);padding:22px;font-family:inherit}'+
+      '.eq-cab{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}.eq-cab h2{margin:0;font-size:18px}.eq-cab p{margin:3px 0 0;font-size:13px;color:#9a9084}'+
+      '.eq-x{margin-left:auto;width:40px;height:40px;border:none;background:none;color:inherit;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}.eq-x:hover{background:var(--bg-page)}'+
+      '.eq-sec{border:1px solid var(--border-soft);border-radius:12px;background:var(--bg-page);padding:12px 14px;margin-bottom:12px}.eq-sec h3{margin:0 0 8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9a9084;font-family:\'Space Mono\',monospace}'+
+      '.eq-l{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border-soft);font-size:13.5px}.eq-l:first-of-type{border-top:none}.eq-l div{flex:1;min-width:0}.eq-l small{display:block;color:#9a9084;font-size:12px;overflow:hidden;text-overflow:ellipsis}'+
+      '.eq-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(84,172,191,.16);color:#54acbf}'+
+      '.eq-b{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--border-input);background:none;color:var(--text-primary);font:600 13px inherit;cursor:pointer}.eq-b:hover{background:var(--bg-card)}'+
+      '.eq-b.pri{border:none;background:#26658C;color:#fff}.eq-b.pri:hover{background:#2f78a5}.eq-b.mini{min-height:32px;padding:0 10px;font-size:12px}.eq-b:disabled{opacity:.5;cursor:default}'+
+      '.eq-f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.eq-f input[type=email]{flex:1;min-width:200px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border-input);background:var(--bg-card);color:var(--text-primary);font:14px inherit}'+
+      '.eq-f label{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}'+
+      '.eq-cod{margin-top:10px;padding:14px;border-radius:12px;border:1px dashed #54acbf;background:rgba(84,172,191,.08);text-align:center}.eq-cod b{display:block;font-family:\'Space Mono\',monospace;font-size:26px;letter-spacing:6px;margin:4px 0 10px;color:#54acbf}'+
+      '.eq-err{color:#e0675c;font-size:13px;margin-top:8px}.eq-vz{font-size:13px;color:#9a9084}'+
+      '.eq button:focus-visible,.eq input:focus-visible{outline:2px solid #54acbf;outline-offset:2px}@media (prefers-reduced-motion:reduce){.eq-fundo{animation:none}}';
+      document.head.append(st); }
+    const fundo=document.createElement('div'); fundo.className='eq-fundo'; fundo.id='pdc-eq';
+    fundo.innerHTML='<div class="eq" role="dialog" aria-modal="true" aria-labelledby="eq-t"><div class="eq-cab"><div><h2 id="eq-t">Equipe e convites</h2><p>Só entra no cadastro quem tiver o código do convite.</p></div><button type="button" class="eq-x" data-a="fechar" aria-label="Fechar">×</button></div><div data-k="corpo"><div class="eq-vz">Carregando…</div></div></div>';
+    (document.querySelector('div[data-theme]')||document.body).append(fundo);
+    const corpo=fundo.querySelector('[data-k=corpo]'); let D=null, novo=null, erro='';
+    const dia=(x)=>{ const d=new Date(x); return isNaN(d)?'':d.toLocaleDateString('pt-BR'); };
+    const msgConvite=(n)=>'Olá! Seu convite para o sistema do Pratto di Casa:\n1. Abra '+location.origin+'/sistema\n2. Clique em Cadastrar\n3. Use o e-mail '+n.email+' e o código '+n.cod+'\nO código vale por 7 dias e só funciona uma vez.';
+    const desenha=()=>{ if(!D){ corpo.innerHTML='<div class="eq-vz">'+E(erro||'Carregando…')+'</div>'; return; }
+      const eq=D.equipe||[], cv=D.convites||[], livres=Math.max(0,5-eq.length-cv.length);
+      corpo.innerHTML='<section class="eq-sec"><h3>Equipe · '+eq.length+' de 5</h3>'+eq.map(p=>'<div class="eq-l"><div>'+E(p.nome||'—')+'<small>'+E(p.email||'')+'</small></div>'+(p.admin?'<span class="eq-tag">admin</span>':'')+'</div>').join('')+'</section>'+
+        '<section class="eq-sec"><h3>Convites em aberto</h3>'+(cv.length?cv.map(c=>'<div class="eq-l"><div>'+E(c.email)+'<small>vale até '+E(dia(c.expira_em))+(c.admin?' · administrador':'')+'</small></div><button type="button" class="eq-b mini" data-a="cancelar" data-id="'+E(c.id)+'">Cancelar</button></div>').join(''):'<div class="eq-vz">Nenhum convite em aberto.</div>')+'</section>'+
+        '<section class="eq-sec"><h3>Convidar pessoa</h3>'+(livres>0?'<form class="eq-f" data-k="form"><input type="email" name="email" required placeholder="e-mail da pessoa" aria-label="E-mail da pessoa"><label><input type="checkbox" name="admin"> administrador</label><button type="submit" class="eq-b pri">Gerar convite</button></form>':'<div class="eq-vz">Sem vagas: a equipe já tem 5 pessoas, contando os convites em aberto.</div>')+
+        (erro?'<div class="eq-err">'+E(erro)+'</div>':'')+
+        (novo?'<div class="eq-cod" aria-live="polite">Código para <b style="display:inline;font-size:inherit;letter-spacing:0;color:inherit;margin:0">'+E(novo.email)+'</b><b>'+E(novo.cod)+'</b><div class="eq-f" style="justify-content:center"><button type="button" class="eq-b pri" data-a="copiar">Copiar mensagem</button><button type="button" class="eq-b" data-a="whats">Enviar pelo WhatsApp</button></div><div class="eq-vz" style="margin-top:8px">Anote ou envie agora: o código não aparece de novo.</div></div>':'')+'</section>';
+      const f=corpo.querySelector('[data-k=form]'); if(f) f.onsubmit=async(ev)=>{ ev.preventDefault(); const b=f.querySelector('button'); b.disabled=true; erro='';
+        const email=f.email.value.trim().toLowerCase(), adm=f.admin.checked;
+        const { data, error }=await sb.rpc('rest_staff_convidar',{ p_email:email, p_admin:adm });
+        if(error){ erro=error.message||'Não foi possível gerar o convite.'; b.disabled=false; desenha(); return; }
+        novo={ email, cod:data }; await carrega(); }; };
+    const carrega=async()=>{ const { data, error }=await sb.rpc('rest_staff_equipe'); if(error){ erro='Não foi possível carregar a equipe: '+error.message; D=null; } else D=data; desenha(); };
+    const sai=()=>{ document.removeEventListener('keydown',tecla,true); fundo.remove(); };
+    const tecla=(e)=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); sai(); } };
+    document.addEventListener('keydown',tecla,true);
+    fundo.addEventListener('click',async(e)=>{ if(e.target===fundo) return sai(); const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
+      if(a==='fechar') return sai();
+      if(a==='copiar'&&novo){ try{ await navigator.clipboard.writeText(msgConvite(novo)); this.showToast('Mensagem do convite copiada.'); }catch(_){ this.showToast('Não deu para copiar: anote o código '+novo.cod+'.'); } return; }
+      if(a==='whats'&&novo){ window.open('https://wa.me/?text='+encodeURIComponent(msgConvite(novo)),'_blank','noopener'); return; }
+      if(a==='cancelar'){ if(!confirm('Cancelar este convite? O código deixa de funcionar.')) return; b.disabled=true; const { error }=await sb.rpc('rest_staff_cancelar_convite',{ p_id:b.dataset.id }); if(error) erro=error.message; novo=null; await carrega(); } });
+    setTimeout(()=>{ const x=fundo.querySelector('.eq-x'); if(x) x.focus(); },30);
+    await carrega(); };
 
   renderVals(){
     const s=this.state; const brl=this.brl.bind(this); this._pedAlturaLiga();
@@ -10371,13 +10424,14 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
     return {
       loginSlide0:'pdc-auth-slide'+(s.loginSlide===0?' on':''), loginSlide1:'pdc-auth-slide'+(s.loginSlide===1?' on':''), loginSlide2:'pdc-auth-slide'+(s.loginSlide===2?' on':''),
       loginDot0:s.loginSlide===0?'on':'', loginDot1:s.loginSlide===1?'on':'', loginDot2:s.loginSlide===2?'on':'',
+      mostrarEquipe:!!s.ehAdmin&&!this._demo, abrirEquipe:this.abrirEquipe,
       senhaTipo:s.verSenha?'text':'password', verSenhaOn:!!s.verSenha, verSenhaOff:!s.verSenha, verSenhaLabel:s.verSenha?'Ocultar senha':'Mostrar senha', verSenhaPressed:s.verSenha?'true':'false', toggleVerSenha:()=>this.setState(x=>({verSenha:!x.verSenha})),
       loginIr0:()=>this.setState({loginSlide:0}), loginIr1:()=>this.setState({loginSlide:1}), loginIr2:()=>this.setState({loginSlide:2}),
       authed:s.authed, showLogin:!s.authed, loginError:s.loginError, loginBtnLabel:s.loginLoading?'Entrando...':'Entrar', doLogin:this.doLogin, doLogout:this.doLogout, userEmail:s.userEmail,
       isLoginMode:!s.signupMode, isSignupMode:s.signupMode, goToSignup:this.goToSignup, goToLogin:this.goToLogin, doSignup:this.doSignup,
       signupError:s.signupError, signupSuccess:s.signupSuccess, signupBtnLabel:s.signupLoading?'Criando...':'Criar conta',
       hasSlots: s.signupSlots===null || s.signupSlots>0, noSlots: s.signupSlots!==null && s.signupSlots<=0,
-      signupSlotsMsg: s.signupSlots===null?'Verificando vagas…':(s.signupSlots>0?('Vagas disponíveis: '+s.signupSlots+' de 5'):'Nenhuma vaga disponível no momento.'),
+      signupSlotsMsg: s.signupSlots===null?'Verificando vagas…':(s.signupSlots>0?('Cadastro só com convite do administrador · vagas: '+s.signupSlots+' de 5'):'Nenhuma vaga disponível no momento.'),
       navItems, ...navFlyVals, theme:s.theme, rootStyle, showFull, asideStyle, brandRowStyle, collapseBtnStyle, collapseIcon, themeBtnStyle, themeIcon, themeLabel, toggleTheme:this.toggleTheme, toggleCollapse:this.toggleCollapse,
       toggleLoja:this.toggleLoja, appPodeInstalar:!!s.appPodeInstalar, instalarApp:this.instalarApp, lojaLabel:s.lojaSalvando?'Salvando…':(s.lojaAberta===false?'Fechado':(s.lojaAberta==null&&!this._demo?'Verificando…':'Aberto')), lojaPressed:s.lojaAberta===false?'false':'true',
       lojaTitle:s.lojaAberta===false?'Restaurante FECHADO: o cardápio não aceita pedidos. Clique para abrir.':'Restaurante ABERTO: clientes podem pedir pelo cardápio. Clique para fechar.',
