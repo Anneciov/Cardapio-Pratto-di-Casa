@@ -2589,7 +2589,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   .pdc-auth-bola.b4{width:26vmax;height:26vmax;left:22%;bottom:-10vmax;background:radial-gradient(circle,rgba(232,170,110,.45) 0%,rgba(232,170,110,0) 70%);animation-duration:34s;animation-delay:-4s}
   @keyframes pdcBola{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vmax,3vmax,0) scale(1.12)}}
   .pdc-auth-grao{position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .pdc-auth-card{position:relative;display:flex;align-items:center;width:min(920px,94vw)}
+  .pdc-auth-card{position:relative;display:flex;align-items:stretch;width:min(920px,94vw)}
   .pdc-auth-left{position:relative;width:480px;flex-shrink:0;min-height:480px;box-sizing:border-box;margin-right:-70px;border-radius:24px;background:linear-gradient(155deg,rgba(2,56,89,.62) 0%,rgba(38,101,140,.42) 50%,rgba(84,172,191,.30) 100%);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.16);overflow:hidden;box-shadow:0 30px 70px rgba(0,8,24,.45),inset 0 1px 0 rgba(255,255,255,.18);padding:38px 106px 38px 36px;color:#fff;z-index:1;display:flex;flex-direction:column}
   .pdc-auth-left::before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
   .pdc-auth-left::after{content:'';position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(167,235,242,.14);bottom:-90px;left:-70px;pointer-events:none}
@@ -10431,7 +10431,7 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
       isLoginMode:!s.signupMode, isSignupMode:s.signupMode, goToSignup:this.goToSignup, goToLogin:this.goToLogin, doSignup:this.doSignup,
       signupError:s.signupError, signupSuccess:s.signupSuccess, signupBtnLabel:s.signupLoading?'Criando...':'Criar conta',
       hasSlots: s.signupSlots===null || s.signupSlots>0, noSlots: s.signupSlots!==null && s.signupSlots<=0,
-      signupSlotsMsg: s.signupSlots===null?'Verificando vagas…':(s.signupSlots>0?('Cadastro só com convite do administrador · vagas: '+s.signupSlots+' de 5'):'Nenhuma vaga disponível no momento.'),
+      signupSlotsMsg: s.signupSlots===null?'Verificando vagas…':(s.signupSlots>0?('Só com convite do administrador · '+s.signupSlots+' de 5 vagas livres'):'Nenhuma vaga disponível no momento.'),
       navItems, ...navFlyVals, theme:s.theme, rootStyle, showFull, asideStyle, brandRowStyle, collapseBtnStyle, collapseIcon, themeBtnStyle, themeIcon, themeLabel, toggleTheme:this.toggleTheme, toggleCollapse:this.toggleCollapse,
       toggleLoja:this.toggleLoja, appPodeInstalar:!!s.appPodeInstalar, instalarApp:this.instalarApp, lojaLabel:s.lojaSalvando?'Salvando…':(s.lojaAberta===false?'Fechado':(s.lojaAberta==null&&!this._demo?'Verificando…':'Aberto')), lojaPressed:s.lojaAberta===false?'false':'true',
       lojaTitle:s.lojaAberta===false?'Restaurante FECHADO: o cardápio não aceita pedidos. Clique para abrir.':'Restaurante ABERTO: clientes podem pedir pelo cardápio. Clique para fechar.',
