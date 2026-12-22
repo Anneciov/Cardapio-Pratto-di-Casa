@@ -20,29 +20,29 @@ button:active{transform:scale(.95)}
 button:hover{filter:brightness(1.06)}
 input,select{transition:box-shadow .15s ease}
 aside nav>div{transition:background-color .15s ease,transform .15s ease}
-aside nav>div:hover{background:#04315a!important;transform:scale(1.03)}
+aside nav>div:hover{background:var(--sb-hover)!important;transform:scale(1.03)}
 .hc{transition:transform .18s ease,box-shadow .18s ease}
 .hc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
 @keyframes skelPulse{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}
 .skel{animation:skelPulse 1.3s ease-in-out infinite;background:var(--border-card,#e6ded1);border-radius:14px}
 /* ── Dashboard (estilo painel com gráficos) ── */
-.pd-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;padding:20px 24px 22px;margin-bottom:6px;color:#e4f4f7;background:radial-gradient(130% 150% at 0% 0%,#064a73 0%,#022a4d 42%,#011a33 100%);border:1px solid rgba(84,172,191,.25);box-shadow:0 30px 60px -32px rgba(1,22,47,.95)}
-.pd-blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.32;pointer-events:none}
+.pd-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:20px;padding:20px 24px 22px;margin-bottom:6px;color:var(--hr-txt,#e4f4f7);background:var(--hr-bg);border:1px solid var(--hr-borda);box-shadow:var(--hr-sombra)}
+.pd-blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:var(--hr-blob,.32);pointer-events:none}
 .pd-lbl{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
-.pd-chip{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5eead4;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.08);border-radius:999px;padding:4px 10px;align-self:center}
+.pd-chip{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--hr-chip);border:1px solid var(--hr-chip-borda);background:rgba(94,234,212,.08);border-radius:999px;padding:4px 10px;align-self:center}
 .pd-chip2{margin-left:auto;font-family:'Space Mono',monospace;font-size:10px;color:#54ACBF;border:1px solid rgba(84,172,191,.35);border-radius:999px;padding:3px 9px}
 .pd-btn{border-radius:10px;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer}
 .pd-btn-1{background:linear-gradient(135deg,#2dd4bf,#26658C);color:#fff;border:none;box-shadow:0 6px 18px -6px rgba(45,212,191,.6)}
-.pd-btn-2{background:rgba(255,255,255,.08);color:#e4f4f7;border:1px solid rgba(255,255,255,.22)}
+.pd-btn-2{background:var(--hr-btn2);color:var(--hr-txt);border:1px solid var(--hr-btn2-borda)}
 .pd-ring{position:relative;width:120px;height:120px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.pd-ring::after{content:'';position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#04335a,#011c38)}
+.pd-ring::after{content:'';position:absolute;inset:11px;border-radius:50%;background:var(--hr-anel)}
 .pd-ring>div{position:relative;z-index:1;text-align:center}
 .pd-ring-sm{width:76px;height:76px}
 .pd-ring-sm::after{inset:8px}
 .pd-ring-n{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;line-height:1}
-.pd-ring-l{font-family:'Space Mono',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#8fb8c6;margin-top:4px}
-.pd-mini{background:rgba(255,255,255,.045);border:1px solid rgba(167,235,242,.13);border-radius:12px;padding:10px 12px;min-width:0}
-.pd-band{background:rgba(0,0,0,.18);border:1px solid rgba(167,235,242,.09);border-radius:16px;padding:16px 18px}
+.pd-ring-l{font-family:'Space Mono',monospace;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hr-mut);margin-top:4px}
+.pd-mini{background:var(--hr-mini);border:1px solid var(--hr-mini-borda);border-radius:12px;padding:10px 12px;min-width:0}
+.pd-band{background:var(--hr-band);border:1px solid var(--hr-band-borda);border-radius:16px;padding:16px 18px}
 .pd-sec{display:flex;align-items:center;gap:10px;margin:22px 2px 12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--text-primary)}
 .pd-sec::before{content:'';width:18px;height:2px;border-radius:2px;background:#54ACBF}
 .pd-sec span{margin-left:auto;font-size:9.5px;letter-spacing:.16em;font-weight:400;opacity:.55}
@@ -213,7 +213,7 @@ aside nav>div:hover{background:#04315a!important;transform:scale(1.03)}
 .hm-bar>div{height:100%;border-radius:4px;background:linear-gradient(90deg,#54ACBF,#26658C)}
 .hm-fech{grid-template-columns:repeat(5,minmax(0,1fr))}
 .hm-gm .cr-mono,.hm-gd .cr-mono{font-size:12px}
-@keyframes pdcPisca{0%,100%{background:rgba(232,176,75,.10);box-shadow:0 0 0 0 rgba(232,176,75,0)}50%{background:rgba(232,176,75,.32);box-shadow:0 0 0 4px rgba(232,176,75,.28)}}.fech-lembra{color:#ffd27a!important;border-radius:10px;padding:8px 10px!important;margin-left:-10px;margin-right:-10px;border-top-color:transparent!important;background:rgba(232,176,75,.08)}.fech-lembra .fech-data{color:#ffe2a3!important;font-weight:700}.fech-pisca{animation:pdcPisca 1.2s ease-in-out infinite}.fech-alerta{cursor:pointer;color:#ffd27a!important;border-radius:10px;padding:8px 10px!important;margin-left:-10px;margin-right:-10px;border-top-color:transparent!important;animation:pdcPisca 1.2s ease-in-out infinite}.fech-alerta .fech-data{color:#ffe2a3!important;font-weight:700}.fech-aviso{margin-top:3px;font-size:11.5px;font-weight:700;color:#ffd27a}.bx-pisca{animation:pdcPisca 1.2s ease-in-out infinite;border:1px solid #e8b04b!important;color:#7a4a00!important;font-weight:700}[data-theme=dark] .bx-pisca{color:#ffe2a3!important}@media (prefers-reduced-motion:reduce){.fech-alerta,.bx-pisca,.fech-pisca{animation:none;background:rgba(232,176,75,.25)}}.hm-erro{margin:0 0 8px;padding:8px 12px;border-radius:10px;font-size:13px;color:#f3a08c;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35)}
+@keyframes pdcPisca{0%,100%{background:rgba(232,176,75,.10);box-shadow:0 0 0 0 rgba(232,176,75,0)}50%{background:rgba(232,176,75,.32);box-shadow:0 0 0 4px rgba(232,176,75,.28)}}.fech-lembra{color:#ffd27a!important;border-radius:10px;padding:8px 10px!important;margin-left:-10px;margin-right:-10px;border-top-color:transparent!important;background:rgba(232,176,75,.08)}.fech-lembra .fech-data{color:#ffe2a3!important;font-weight:700}.fech-pisca{animation:pdcPisca 1.2s ease-in-out infinite}.fech-alerta{cursor:pointer;color:#ffd27a!important;border-radius:10px;padding:8px 10px!important;margin-left:-10px;margin-right:-10px;border-top-color:transparent!important;animation:pdcPisca 1.2s ease-in-out infinite}.fech-alerta .fech-data{color:#ffe2a3!important;font-weight:700}.fech-aviso{margin-top:3px;font-size:11.5px;font-weight:700;color:#ffd27a}[data-theme=light] .fech-lembra,[data-theme=light] .fech-alerta,[data-theme=light] .fech-aviso{color:#8a4b06!important}[data-theme=light] .fech-data{color:#7a3e00!important}[data-theme=light] .fech-lembra{background:rgba(232,160,60,.14)}.bx-pisca{animation:pdcPisca 1.2s ease-in-out infinite;border:1px solid #e8b04b!important;color:#7a4a00!important;font-weight:700}[data-theme=dark] .bx-pisca{color:#ffe2a3!important}@media (prefers-reduced-motion:reduce){.fech-alerta,.bx-pisca,.fech-pisca{animation:none;background:rgba(232,176,75,.25)}}.hm-erro{margin:0 0 8px;padding:8px 12px;border-radius:10px;font-size:13px;color:#f3a08c;background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.35)}
 @media (max-width:900px){.hm-fech{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ── fim histórico mensal ── */
 /* ── clientes ── */
@@ -2881,7 +2881,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2f7a9e,#26658C);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Instrument Serif',serif;font-size:20px;font-style:italic;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">Pc</div>
       <sc-if value="{{ showFull }}" hint-placeholder-val="{{ true }}">
         <div style="line-height:1.15;flex:1;min-width:0;overflow:hidden">
-          <div style="color:#fff;font-family:'Instrument Serif',serif;font-size:18px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pratto di Casa</div>
+          <div style="color:var(--sb-forte);font-family:'Instrument Serif',serif;font-size:18px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pratto di Casa</div>
           <div style="font-size:10px;color:#82786d;letter-spacing:.03em;text-transform:uppercase;margin-top:3px;line-height:1.25;white-space:normal;overflow-wrap:anywhere">Comida caseira · Cajamar</div>
         </div>
       </sc-if>
@@ -2908,14 +2908,14 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       </sc-for>
     </nav>
     <sc-if value="{{ showFull }}" hint-placeholder-val="{{ true }}">
-      <div style="margin-top:auto;padding:18px 22px;border-top:1px solid #0a3f66;font-size:11.5px;color:#6f9fb0;line-height:1.7">
+      <div style="margin-top:auto;padding:18px 22px;border-top:1px solid var(--sb-borda);font-size:11.5px;color:#6f9fb0;line-height:1.7">
         <div style="color:#9a9084">R. Alexandrino Pinto da Silva, 262<br>Centro · Cajamar/SP</div>
-        <div style="margin-top:8px;font-family:'Space Mono',monospace;color:#b3d6de">(11) 4446-6187</div>
-        <div onclick="{{ fechIr }}" class="{{ fechCls }}" title="{{ fechTitulo }}" role="{{ fechRole }}" style="margin-top:10px;padding-top:10px;border-top:1px solid #0a3a5f">{{ fechRotulo }} · <span class="fech-data" style="color:#b3d6de;font-family:'Space Mono',monospace">{{ closingDate }}</span><sc-if value="{{ fechAlerta }}" hint-placeholder-val="{{ false }}"><div class="fech-aviso">{{ fechAviso }}</div></sc-if></div>
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #0a3a5f;display:flex;align-items:center;gap:8px">
+        <div style="margin-top:8px;font-family:'Space Mono',monospace;color:var(--sb-txt)">(11) 4446-6187</div>
+        <div onclick="{{ fechIr }}" class="{{ fechCls }}" title="{{ fechTitulo }}" role="{{ fechRole }}" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--sb-borda)">{{ fechRotulo }} · <span class="fech-data" style="color:var(--sb-txt);font-family:'Space Mono',monospace">{{ closingDate }}</span><sc-if value="{{ fechAlerta }}" hint-placeholder-val="{{ false }}"><div class="fech-aviso">{{ fechAviso }}</div></sc-if></div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--sb-borda);display:flex;align-items:center;gap:8px">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ userEmail }}</span>
-          <sc-if value="{{ mostrarEquipe }}" hint-placeholder-val="{{ false }}"><button type="button" onclick="{{ abrirEquipe }}" title="Equipe e convites" style="background:none;border:1px solid #145079;color:#b3d6de;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;flex-shrink:0">Equipe</button></sc-if>
-          <button onclick="{{ doLogout }}" style="background:none;border:1px solid #145079;color:#b3d6de;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;flex-shrink:0">Sair</button>
+          <sc-if value="{{ mostrarEquipe }}" hint-placeholder-val="{{ false }}"><button type="button" onclick="{{ abrirEquipe }}" title="Equipe e convites" style="background:none;border:1px solid var(--sb-borda2);color:var(--sb-txt);border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;flex-shrink:0">Equipe</button></sc-if>
+          <button onclick="{{ doLogout }}" style="background:none;border:1px solid var(--sb-borda2);color:var(--sb-txt);border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;flex-shrink:0">Sair</button>
         </div>
       </div>
     </sc-if>
@@ -3152,8 +3152,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
           <div class="pd-blob" style="width:260px;height:260px;right:-70px;bottom:-120px;background:#7c3aed"></div>
           <div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap">
             <div style="flex:1;min-width:220px">
-              <div class="pd-lbl" style="color:#8fd3df;font-weight:700">Resumo de hoje · {{ todayFmt }}</div>
-              <div style="font-family:'Space Mono',monospace;font-size:12px;margin-top:6px"><span style="color:#4ade80">▲ {{ dHero.entregues }} entregues</span><span style="color:#5f8ea0"> · </span><span style="color:#fbbf24">● {{ dHero.abertos }} em aberto</span></div>
+              <div class="pd-lbl" style="color:var(--hr-lbl);font-weight:700">Resumo de hoje · {{ todayFmt }}</div>
+              <div style="font-family:'Space Mono',monospace;font-size:12px;margin-top:6px"><span style="color:var(--hr-verde)">▲ {{ dHero.entregues }} entregues</span><span style="color:var(--hr-sep)"> · </span><span style="color:var(--hr-amarelo)">● {{ dHero.abertos }} em aberto</span></div>
             </div>
             <span class="pd-chip">● Tempo real</span>
             <button onclick="{{ goPedido }}" class="pd-btn pd-btn-1">+ Novo pedido</button>
@@ -3161,19 +3161,19 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
           </div>
           <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:14px">
             <div style="display:flex;gap:18px">
-              <div class="pd-ring pd-tipw" tabindex="0" style="{{ dHero.ring1 }}"><div><div class="pd-ring-n" style="color:#4ade80">{{ dHero.pctConc }}</div><div class="pd-ring-l">concluídos</div></div><span class="pd-tip pd-tip-l">{{ dHero.ring1Tip }}</span></div>
-              <div class="pd-ring pd-tipw" tabindex="0" style="{{ dHero.ring2 }}"><div><div class="pd-ring-n" style="color:#fb923c">{{ dHero.pctCred }}</div><div class="pd-ring-l">no crediário</div></div><span class="pd-tip pd-tip-c">{{ dHero.ring2Tip }}</span></div>
+              <div class="pd-ring pd-tipw" tabindex="0" style="{{ dHero.ring1 }}"><div><div class="pd-ring-n" style="color:var(--hr-verde)">{{ dHero.pctConc }}</div><div class="pd-ring-l">concluídos</div></div><span class="pd-tip pd-tip-l">{{ dHero.ring1Tip }}</span></div>
+              <div class="pd-ring pd-tipw" tabindex="0" style="{{ dHero.ring2 }}"><div><div class="pd-ring-n" style="color:var(--hr-laranja)">{{ dHero.pctCred }}</div><div class="pd-ring-l">no crediário</div></div><span class="pd-tip pd-tip-c">{{ dHero.ring2Tip }}</span></div>
             </div>
             <div style="flex:1;min-width:280px">
-              <div style="font-family:'Space Mono',monospace;font-size:38px;font-weight:700;line-height:1.1;color:#fff;letter-spacing:-.01em">{{ heroVendasFmt }}</div>
-              <div style="font-size:12.5px;color:#c7dde6;margin-top:4px">Vendas de hoje · {{ dHero.qtd }} · ticket médio {{ dHero.ticket }}</div>
+              <div style="font-family:'Space Mono',monospace;font-size:38px;font-weight:700;line-height:1.1;color:var(--hr-forte);letter-spacing:-.01em">{{ heroVendasFmt }}</div>
+              <div style="font-size:12.5px;color:var(--hr-sub);margin-top:4px">Vendas de hoje · {{ dHero.qtd }} · ticket médio {{ dHero.ticket }}</div>
               <span style="{{ dHero.trendStyle }}">{{ dHero.trend }}</span>
               <div class="pd-g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px">
                 <sc-for list="{{ dMini }}" as="k" hint-placeholder-count="4">
                   <div class="pd-mini pd-click" role="button" tabindex="0" onclick="{{ k.onClick }}" title="{{ k.titulo }}">
-                    <div class="pd-lbl" style="font-size:9.5px;color:#cfe6ec;display:flex;align-items:center;gap:6px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;background:{{ k.cor }};box-shadow:0 0 8px {{ k.cor }}"></span>{{ k.label }}<span class="pd-go">→</span></div>
-                    <div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;margin-top:4px;color:#fff">{{ k.n }}</div>
-                    <div style="font-family:'Space Mono',monospace;font-size:11px;color:#9cc3cf">{{ k.valor }}</div>
+                    <div class="pd-lbl" style="font-size:9.5px;color:var(--hr-lbl2);display:flex;align-items:center;gap:6px;font-weight:700"><span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;background:{{ k.cor }};box-shadow:0 0 8px {{ k.cor }}"></span>{{ k.label }}<span class="pd-go">→</span></div>
+                    <div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;margin-top:4px;color:var(--hr-forte)">{{ k.n }}</div>
+                    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--hr-mut)">{{ k.valor }}</div>
                   </div>
                 </sc-for>
               </div>
@@ -3183,7 +3183,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
                   <div class="pd-sphit pd-tipw" tabindex="0" style="left:{{ p.left }}"><span class="pd-spdot" style="top:{{ p.top }}"></span><span class="{{ p.tipCls }}">{{ p.tip }}</span></div>
                 </sc-for>
               </div>
-              <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9.5px;color:#7fa9b7;margin-top:3px"><span>{{ dSpark.ini }}</span><span>vendas dos últimos 14 dias</span><span>hoje</span></div>
+              <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--hr-mut3);margin-top:3px"><span>{{ dSpark.ini }}</span><span>vendas dos últimos 14 dias</span><span>hoje</span></div>
             </div>
           </div>
           <div class="pd-g3 pd-band" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
@@ -3192,9 +3192,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
                 <div class="pd-ring pd-ring-sm pd-tipw" style="{{ b.ring }}"><div><div class="pd-ring-n" style="font-size:15px;color:{{ b.cor }}">{{ b.pct }}</div><div class="pd-ring-l" style="font-size:7.5px">{{ b.ringLbl }}</div></div><span class="pd-tip pd-tip-l">{{ b.tip }}</span></div>
                 <div style="flex:1;min-width:0">
                   <div class="pd-lbl" style="font-size:9.5px;font-weight:700;color:{{ b.cor }};display:flex;align-items:center;gap:6px">{{ b.label }}<span class="pd-go">→</span></div>
-                  <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:#fff;margin-top:2px">{{ b.valor }}</div>
-                  <div style="font-size:11.5px;color:#a9c9d4;margin-top:2px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.sub }}</div>
-                  <div class="pd-bar" style="background:rgba(255,255,255,.08);margin-top:7px"><div style="width:{{ b.pct }};background:{{ b.barra }}"></div></div>
+                  <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--hr-forte);margin-top:2px">{{ b.valor }}</div>
+                  <div style="font-size:11.5px;color:var(--hr-mut2);margin-top:2px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.sub }}</div>
+                  <div class="pd-bar" style="background:var(--hr-trilho);margin-top:7px"><div style="width:{{ b.pct }};background:{{ b.barra }}"></div></div>
                 </div>
               </div>
             </sc-for>
@@ -9533,7 +9533,7 @@ class Component extends DCLogic {
     const badgeFor=(id)=> id==='whatsapp'?(waNaoLidas||null):id==='cozinha'&&cozN?cozN:(id==='pedidos'&&openOrders?openOrders:(id==='crediario'&&debtorCount?debtorCount:(id==='entregas'&&pendingDel.length?pendingDel.length:(id==='empresas'&&activePacotes?activePacotes:null))));
     const mkLeaf=(id,child)=>{ const active=s.view===id; return {id,label:leafLabel[id],iconPath:IC[id],iconCor:id==='whatsapp'?'color:#25D366':(child?'width:16px;height:16px;opacity:.85':''),showIcon:true,isGroup:false,chevronPath:'',badge:badgeFor(id),
       onClick:()=>this.setState({view:id}),
-      style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':(child?'8px 14px 8px 32px':'10px 14px'))+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:'+(child?'13.5px':'14px')+';font-weight:'+(active?'600':'500')+';color:'+(active?'#fff':'#b3d6de')+';background:'+(active?'linear-gradient(120deg,#26658C,#2f7a9e);box-shadow:inset 3px 0 0 #A7EBF2':'transparent') }; };
+      style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':(child?'8px 14px 8px 32px':'10px 14px'))+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:'+(child?'13.5px':'14px')+';font-weight:'+(active?'600':'500')+';color:'+(active?'#fff':'var(--sb-txt)')+';background:'+(active?'linear-gradient(120deg,#26658C,#2f7a9e);box-shadow:inset 3px 0 0 #A7EBF2':'transparent') }; };
     let navItems;
     const navGroupDefs=[{id:'operacao',label:'Operação',icon:'pedidos'},{id:'clientes-grupo',label:'Clientes',icon:'clientes'},{id:'financeiro',label:'Financeiro',icon:'lancamento'},{id:'cardapio-grupo',label:'Cardápio & Estoque',icon:'cardapio'}];
     if(collapsed){
@@ -9541,7 +9541,7 @@ class Component extends DCLogic {
       navItems=[mkLeaf('dashboard',false),mkLeaf('whatsapp',false)];
       navGroupDefs.forEach(g=>{ const ch=this.navGroupChildren(g.id), ativo=ch.includes(s.view), aberto=!!(s.navFly&&s.navFly.id===g.id), nb=ch.some(c=>badgeFor(c));
         navItems.push({ id:g.id, label:g.label, iconPath:IC[g.icon], iconCor:'', showIcon:true, isGroup:false, chevronPath:'', badge:null, flyDot:nb, onClick:(e)=>this.abrirNavFly(g.id,e),
-          style:'position:relative;display:flex;align-items:center;gap:11px;padding:11px 0;justify-content:center;border-radius:9px;cursor:pointer;font-size:14px;color:'+(ativo||aberto?'#fff':'#b3d6de')+';background:'+(ativo?'linear-gradient(120deg,#26658C,#2f7a9e);box-shadow:inset 3px 0 0 #A7EBF2':(aberto?'rgba(167,235,242,.14)':'transparent'))+';transition:background .15s ease' }); });
+          style:'position:relative;display:flex;align-items:center;gap:11px;padding:11px 0;justify-content:center;border-radius:9px;cursor:pointer;font-size:14px;color:'+(ativo?'#fff':(aberto?'var(--sb-forte)':'var(--sb-txt)'))+';background:'+(ativo?'linear-gradient(120deg,#26658C,#2f7a9e);box-shadow:inset 3px 0 0 #A7EBF2':(aberto?'var(--sb-aberto)':'transparent'))+';transition:background .15s ease' }); });
     } else {
       navItems=[mkLeaf('dashboard',false),mkLeaf('whatsapp',false)];
       navGroupDefs.forEach(g=>{ const children=this.navGroupChildren(g.id); const hasActive=children.includes(s.view);
@@ -9549,7 +9549,7 @@ class Component extends DCLogic {
         navItems.push({ id:g.id, label:g.label, iconPath:IC[g.icon], iconCor:'', showIcon:true, isGroup:true, badge:null,
           chevronPath: expanded?'M6 9l6 6 6-6':'M9 6l6 6-6 6',
           onClick:()=>this.toggleNavGroup(g.id),
-          style:'display:flex;align-items:center;gap:11px;padding:10px 14px;justify-content:flex-start;border-radius:9px;cursor:pointer;font-size:14px;font-weight:'+(hasActive?'600':'500')+';color:'+(hasActive?'#fff':'#b3d6de')+';background:transparent' });
+          style:'display:flex;align-items:center;gap:11px;padding:10px 14px;justify-content:flex-start;border-radius:9px;cursor:pointer;font-size:14px;font-weight:'+(hasActive?'600':'500')+';color:'+(hasActive?'var(--sb-forte)':'var(--sb-txt)')+';background:transparent' });
         if(expanded){ children.forEach(cid=>navItems.push(mkLeaf(cid,true))); }
       });
     }
@@ -9558,7 +9558,7 @@ class Component extends DCLogic {
     if(!ehAdmin){ navItems=navItems.filter(n=>!RESTRITO.includes(n.id)&&n.id!=='financeiro');
       if(s.permOk&&RESTRITO.includes(s.view)&&!this._redirPerm){ this._redirPerm=true; setTimeout(()=>{ this._redirPerm=false; this.setState({view:'pedidos'}); },0); } }
     { const ci=navItems.findIndex(n=>n.id==='dashboard'); navItems.splice(ci+1,0,{ id:'caixa', label:'Caixa', iconPath:'M3 10h18v10H3z M6 10V5h12v5 M7 14h2 M11 14h2 M15 14h2 M7 17h10', iconCor:'color:#2dd4bf', showIcon:true, isGroup:false, chevronPath:'', badge:null, onClick:()=>this.abrirCaixa(),
-      style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':'10px 14px')+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,rgba(45,212,191,.22),rgba(38,101,140,.25));border:1px solid rgba(45,212,191,.35);margin:2px 0' }); }
+      style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':'10px 14px')+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;color:var(--sb-forte);background:var(--sb-caixa-bg);border:1px solid var(--sb-caixa-borda);margin:2px 0' }); }
     const navFlyVals=(()=>{ const f=collapsed&&s.navFly; if(!f) return { navFlyOpen:false, navFlyItens:[] };
       const g=navGroupDefs.find(x=>x.id===f.id)||{label:''}; const ch=this.navGroupChildren(f.id).filter(c=>ehAdmin||!RESTRITO.includes(c));
       const alt=48+ch.length*42, top=Math.max(8,Math.min(f.top,(window.innerHeight||800)-alt-12));
@@ -9566,7 +9566,7 @@ class Component extends DCLogic {
         navFlyItens:ch.map(c=>{ const b=badgeFor(c); return { label:leafLabel[c], iconPath:IC[c], badge:b, temBadge:!!b, cls:'nfly-it'+(s.view===c?' on':''), onClick:()=>this.setState({view:c,navFly:null}) }; }) }; })();
     // Nota Fiscal (NFC-e): aparece em computador; só funciona no do balcão, onde roda o programa local
     if(location.protocol==='file:'||!/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)) navItems.push({ id:'notafiscal', label:'Nota Fiscal', iconPath:'M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h3', iconCor:'color:#e8b04b', showIcon:true, isGroup:false, chevronPath:'', badge:null, onClick:()=>this.abrirNotaFiscal(),
-      style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':'10px 14px')+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;color:#b3d6de;background:transparent;margin-top:6px;border-top:1px solid rgba(167,235,242,.12)' });
+      style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':'10px 14px')+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;color:var(--sb-txt);background:transparent;margin-top:6px;border-top:1px solid var(--sb-borda)' });
 
 const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo','fde6d3;color:#b5701e'],pronto:['Pronto','e3f3e9;color:#2f8f57'],aguardando_motoboy:['Aguardando motoboy','fdf2dc;color:#a9791a'],em_rota:['Em rota','e7eef7;color:#26658C'],entregue:['Entregue','eef1ec;color:#3f7d5c']};
     const mkOrderRow0=(o)=>{ const flow=o.status==='entregue'?'entregue':(o.motoboyId?'em_rota':(o.pronto?'pronto':(o.prepIni?'em_preparo':'aberto'))); const fl=FLOW[flow]||FLOW.aberto; return {id:o.id,date:o.date,clientName:o.waClient||(this.clientName(o.clientId)!=='—'?this.clientName(o.clientId):this.clientName(o.empresaId)),items:o.items,totalFmt:brl(o.total),paymentLabel:this.payLabel(o.payment),payStyle:this.payStyle(o.payment),statusLabel:o.motoboyId?(fl[0]+' · '+o.motoboyName):fl[0],statusStyle:'display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#'+fl[1],isOpen:flow==='aberto'||flow==='em_preparo',isReady:flow==='pronto',onDone:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.concludeOrder(o.dbId); },onDispatch:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({pedidoDetalhe:null}); this.openDispatchModal(o.dbId); },onPrint:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.openPrint(o); },credBt:o.payment!=='crediario',podeCred:o.payment!=='crediario',onCred:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.passarCrediario(o); },podeExcluir:ehAdmin,onDelete:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.excluirPedido(o); },onOpen:()=>this.setState({pedidoDetalhe:o.dbId}),...(()=>{ const itensLista=(o.items&&o.items!=='—'?o.items.split(/, (?=\d+x )/):[]).map(x=>{ const m=/^(\d+)x (.*)$/.exec(x.trim()); return m?{qtd:m[1],desc:m[2]}:{qtd:'1',desc:x.trim()}; }); const n=itensLista.reduce((a,i)=>a+(Number(i.qtd)||0),0); return { itensLista, semItens:itensLista.length===0, qtdItensLabel:n===0?'sem itens':(n===1?'1 item':n+' itens') }; })()}; };
@@ -10147,7 +10147,7 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
     const dCurto=(v)=>v>=1000?'R$ '+(v/1000).toFixed(1).replace('.',',')+'k':'R$ '+Math.round(v);
     const dPct=(a,b)=>b>0?Math.round(a/b*100):0;
     const dSoma=(arr)=>arr.reduce((a,o)=>a+o.total,0);
-    const dRing=(p,cor)=>'background:conic-gradient('+cor+' 0 '+p+'%,rgba(255,255,255,.08) 0);box-shadow:0 0 30px -8px '+cor;
+    const dRing=(p,cor)=>'background:conic-gradient('+cor+' 0 '+p+'%,var(--hr-trilho) 0);box-shadow:0 0 30px -8px '+cor;
     const dSemNome=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
     const dDiaSem=(iso)=>dSemNome[new Date(iso+'T12:00:00Z').getUTCDay()];
     const dVar=(a,b)=>b>0?Math.round((a-b)/b*100):null;
@@ -10167,18 +10167,18 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
       ticket:brl(hojeOrd.length?vendasDia/hojeOrd.length:0),
       ring1Tip:hojeEnt.length+' de '+hojeOrd.length+' pedidos de hoje já entregues',
       ring2Tip:brl(dSoma(hojeOrd.filter(o=>o.payment==='crediario')))+' de '+brl(vendasDia)+' vendidos no crediário',
-      pctConc:pConc+'%', pctCred:pCred+'%', ring1:dRing(pConc,'#22c55e'), ring2:dRing(pCred,'#f97316'),
+      pctConc:pConc+'%', pctCred:pCred+'%', ring1:dRing(pConc,'var(--hr-verde2)'), ring2:dRing(pCred,'var(--hr-laranja2)'),
       trend:dTr===null?'sem vendas ontem para comparar':(dSeta(dTr)+' em relação a ontem ('+brl(dOntem)+')'),
-      trendStyle:'display:inline-block;margin-top:8px;padding:3px 9px;border-radius:6px;font-family:Space Mono,monospace;font-size:11px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:'+(dTr===null?'#9cc3cf':(dTr>=0?'#4ade80':'#f87171')),
+      trendStyle:'display:inline-block;margin-top:8px;padding:3px 9px;border-radius:6px;font-family:Space Mono,monospace;font-size:11px;font-weight:700;background:var(--hr-mini);border:1px solid var(--hr-mini-borda);color:'+(dTr===null?'var(--hr-mut)':(dTr>=0?'var(--hr-verde)':'var(--hr-vermelho)')),
     };
     const dLocIso=(ts)=>{ const x=new Date(ts); return isNaN(x)?'':x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
     const dHojeBR=this.fmtDateBR(dHoje);
     const dCredHoje=(s.crediarioHistory||[]).filter(h=>h.type==='Débito'&&(h.ts?dLocIso(h.ts)===dHoje:(h.iso?h.iso===dHoje:h.date===dHojeBR)));
     const dMini=[
-      {label:'Balcão',cor:'#2dd4bf',lista:hojeBal,view:'lancamento',titulo:'Abrir lançamento no balcão'},
-      {label:'Pedidos',cor:'#60a5fa',lista:hojePed,view:'pedidos',titulo:'Abrir pedidos'},
-      {label:'Crediário hoje',cor:'#fb923c',lista:dCredHoje,n:dCredHoje.length,v:dCredHoje.reduce((a,h)=>a+(Number(h.amount)||0),0),ir:()=>this.setState({view:'crediario',credAba:'mov'}),titulo:'Crediário lançado hoje · abrir movimentações'},
-      {label:'Entregues',cor:'#22c55e',lista:hojeEnt,view:'pedidos',titulo:'Abrir pedidos'},
+      {label:'Balcão',cor:'var(--hr-turquesa)',lista:hojeBal,view:'lancamento',titulo:'Abrir lançamento no balcão'},
+      {label:'Pedidos',cor:'var(--hr-azul)',lista:hojePed,view:'pedidos',titulo:'Abrir pedidos'},
+      {label:'Crediário hoje',cor:'var(--hr-laranja)',lista:dCredHoje,n:dCredHoje.length,v:dCredHoje.reduce((a,h)=>a+(Number(h.amount)||0),0),ir:()=>this.setState({view:'crediario',credAba:'mov'}),titulo:'Crediário lançado hoje · abrir movimentações'},
+      {label:'Entregues',cor:'var(--hr-verde2)',lista:hojeEnt,view:'pedidos',titulo:'Abrir pedidos'},
     ].map(k=>({label:k.label,cor:k.cor,titulo:k.titulo,onClick:k.ir||dIr(k.view),n:String(k.n!=null?k.n:k.lista.length),valor:brl(k.v!=null?k.v:dSoma(k.lista))}));
     const dSpVals=Array.from({length:14},(_,i)=>dPorDia[dIso(13-i)]||0), dSpMax=Math.max(1,...dSpVals);
     const dSpLine='M'+dSpVals.map((v,i)=>Math.round(i*600/13)+','+Math.round(56-v/dSpMax*50)).join(' L');
@@ -10189,11 +10189,11 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
     const dDevs=s.clients.filter(c=>c.balance>0).sort((a,b)=>b.balance-a.balance);
     const dEntTot=s.deliveries.length, dEntOk=s.deliveries.filter(d=>d.status==='entregue').length;
     const dBand=[
-      {label:'Crediário a receber',cor:'#fb923c',barra:'linear-gradient(90deg,#f59e0b,#f97316)',p:dPct(dRecebido,dRecebido+totalReceber),ringLbl:'recebido',view:'crediario',tip:brl(dRecebido)+' recebido · '+brl(totalReceber)+' em aberto',valor:brl(totalReceber),
+      {label:'Crediário a receber',cor:'var(--hr-laranja)',barra:'linear-gradient(90deg,#f59e0b,#f97316)',p:dPct(dRecebido,dRecebido+totalReceber),ringLbl:'recebido',view:'crediario',tip:brl(dRecebido)+' recebido · '+brl(totalReceber)+' em aberto',valor:brl(totalReceber),
         sub:debtorCount+(debtorCount===1?' cliente devendo':' clientes devendo')+(dDevs[0]?' · maior: '+dDevs[0].name:'')},
-      {label:'Motoboys a pagar',cor:'#60a5fa',barra:'linear-gradient(90deg,#3b82f6,#8b5cf6)',p:dEntTot?dPct(dEntOk,dEntTot):100,ringLbl:'entregue',view:'motoboys',tip:dEntOk+' de '+dEntTot+' entregas concluídas',valor:brl(pagarMotoboys),
+      {label:'Motoboys a pagar',cor:'var(--hr-azul)',barra:'linear-gradient(90deg,#3b82f6,#8b5cf6)',p:dEntTot?dPct(dEntOk,dEntTot):100,ringLbl:'entregue',view:'motoboys',tip:dEntOk+' de '+dEntTot+' entregas concluídas',valor:brl(pagarMotoboys),
         sub:pendingDel.length+(pendingDel.length===1?' entrega pendente':' entregas pendentes')+' · '+s.motoboys.length+(s.motoboys.length===1?' motoboy':' motoboys')},
-      {label:'Estoque',cor:lowStock.length?'#f87171':'#4ade80',barra:lowStock.length?'linear-gradient(90deg,#ef4444,#f97316)':'linear-gradient(90deg,#22c55e,#2dd4bf)',p:s.stock.length?dPct(s.stock.length-lowStock.length,s.stock.length):100,ringLbl:'em dia',view:'estoque',tip:(s.stock.length-lowStock.length)+' de '+s.stock.length+' itens acima do mínimo',
+      {label:'Estoque',cor:lowStock.length?'var(--hr-vermelho)':'var(--hr-verde)',barra:lowStock.length?'linear-gradient(90deg,#ef4444,#f97316)':'linear-gradient(90deg,#22c55e,#2dd4bf)',p:s.stock.length?dPct(s.stock.length-lowStock.length,s.stock.length):100,ringLbl:'em dia',view:'estoque',tip:(s.stock.length-lowStock.length)+' de '+s.stock.length+' itens acima do mínimo',
         valor:lowStock.length?(lowStock.length+' abaixo do mínimo'):'Tudo em dia', sub:lowStock.length?lowStock.map(x=>x.product).join(', '):(s.stock.length+' itens controlados')},
     ].map(b=>({...b,pct:b.p+'%',ring:dRing(b.p,b.cor),onClick:dIr(b.view)}));
     const dSomaDias=(de,ate)=>{ let t=0; for(let k=de;k<=ate;k++) t+=dPorDia[dIso(k)]||0; return t; };
@@ -10343,6 +10343,19 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
       '--border-soft:'+(dark?'#072f52':'#e8f2f5')+';'+
       '--border-input:'+(dark?'#145079':'#c3dce4')+';'+
       '--bg-accent-soft:'+(dark?'#063a63':'#e1f2f6')+';'+
+      // menu lateral
+      '--sb-bg:'+(dark?'linear-gradient(180deg,#023859,#011C40)':'linear-gradient(180deg,#ffffff,#f4fafc)')+';--sb-txt:'+(dark?'#b3d6de':'#3d6475')+';--sb-forte:'+(dark?'#ffffff':'#0b2a3d')+';'+
+      '--sb-hover:'+(dark?'#04315a':'#e6f2f6')+';--sb-btn:'+(dark?'#04315a':'#e9f4f7')+';--sb-borda:'+(dark?'#0a3f66':'#dbe9ee')+';--sb-borda2:'+(dark?'#145079':'#c9dde5')+';--sb-aberto:'+(dark?'rgba(167,235,242,.14)':'#e1f2f6')+';'+
+      '--sb-caixa-bg:'+(dark?'linear-gradient(135deg,rgba(45,212,191,.22),rgba(38,101,140,.25))':'linear-gradient(135deg,rgba(45,212,191,.16),rgba(38,101,140,.08))')+';--sb-caixa-borda:'+(dark?'rgba(45,212,191,.35)':'rgba(13,148,136,.35)')+';--sb-sombra:'+(dark?'none':'1px 0 0 #dbe9ee,6px 0 24px -18px rgba(1,28,64,.35)')+';'+
+      // quadro "Resumo de hoje" do Dashboard
+      '--hr-bg:'+(dark?'radial-gradient(130% 150% at 0% 0%,#064a73 0%,#022a4d 42%,#011a33 100%)':'radial-gradient(130% 150% at 0% 0%,#ffffff 0%,#f3fafc 55%,#e8f4f8 100%)')+';--hr-borda:'+(dark?'rgba(84,172,191,.25)':'#d3e6ed')+';--hr-sombra:'+(dark?'0 30px 60px -32px rgba(1,22,47,.95)':'0 24px 50px -30px rgba(1,40,70,.35)')+';'+
+      '--hr-txt:'+(dark?'#e4f4f7':'#0b2a3d')+';--hr-forte:'+(dark?'#ffffff':'#0b2a3d')+';--hr-sub:'+(dark?'#c7dde6':'#3d6475')+';--hr-mut:'+(dark?'#9cc3cf':'#5e7e8c')+';--hr-mut2:'+(dark?'#a9c9d4':'#5e7e8c')+';--hr-mut3:'+(dark?'#7fa9b7':'#6b8b99')+';'+
+      '--hr-lbl:'+(dark?'#8fd3df':'#1d6f86')+';--hr-lbl2:'+(dark?'#cfe6ec':'#2f5568')+';--hr-sep:'+(dark?'#5f8ea0':'#9bb8c4')+';--hr-blob:'+(dark?'.32':'.10')+';'+
+      '--hr-anel:'+(dark?'radial-gradient(circle at 50% 35%,#04335a,#011c38)':'radial-gradient(circle at 50% 35%,#ffffff,#eef6f9)')+';--hr-trilho:'+(dark?'rgba(255,255,255,.08)':'rgba(1,40,70,.08)')+';'+
+      '--hr-mini:'+(dark?'rgba(255,255,255,.045)':'rgba(255,255,255,.85)')+';--hr-mini-borda:'+(dark?'rgba(167,235,242,.13)':'#d6e8ee')+';--hr-band:'+(dark?'rgba(0,0,0,.18)':'rgba(255,255,255,.7)')+';--hr-band-borda:'+(dark?'rgba(167,235,242,.09)':'#d6e8ee')+';'+
+      '--hr-btn2:'+(dark?'rgba(255,255,255,.08)':'#ffffff')+';--hr-btn2-borda:'+(dark?'rgba(255,255,255,.22)':'#c9dde5')+';--hr-chip:'+(dark?'#5eead4':'#0f766e')+';--hr-chip-borda:'+(dark?'rgba(94,234,212,.35)':'rgba(15,118,110,.35)')+';'+
+      '--hr-verde:'+(dark?'#4ade80':'#15803d')+';--hr-verde2:'+(dark?'#22c55e':'#16a34a')+';--hr-amarelo:'+(dark?'#fbbf24':'#b45309')+';--hr-laranja:'+(dark?'#fb923c':'#c2410c')+';--hr-laranja2:'+(dark?'#f97316':'#ea580c')+';'+
+      '--hr-azul:'+(dark?'#60a5fa':'#2563eb')+';--hr-turquesa:'+(dark?'#2dd4bf':'#0d9488')+';--hr-vermelho:'+(dark?'#f87171':'#dc2626')+';'+
       '--wa-painel:'+(dark?'#161717':'#ffffff')+';--wa-trilho:'+(dark?'#1d1f1f':'#f7f5f3')+';--wa-cabecalho:'+(dark?'#161717':'#ffffff')+';'+
       '--wa-fundo:'+(dark?'#121212':'#f5f1eb')+';--wa-vazio:'+(dark?'#161717':'#f7f5f3')+';--wa-borda:'+(dark?'#262727':'#e9edef')+';'+
       '--wa-busca:'+(dark?'#2e2f2f':'#f6f5f4')+';--wa-entrada:'+(dark?'#242626':'#ffffff')+';--wa-texto:'+(dark?'#e9edef':'#0a0a0a')+';--wa-texto2:'+(dark?'#d1d7db':'#3b4a54')+';--wa-sub:'+(dark?'#a5a5a5':'#667781')+';'+
@@ -10353,11 +10366,11 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
       'background:'+(dark
         ?'radial-gradient(ellipse 55% 60% at 6% 0%,rgba(84,172,191,.16),transparent 60%),radial-gradient(ellipse 50% 60% at 100% 100%,rgba(38,101,140,.28),transparent 60%),#01162f'
         :'radial-gradient(ellipse 55% 60% at 6% 0%,rgba(84,172,191,.14),transparent 60%),radial-gradient(ellipse 50% 60% at 100% 100%,rgba(38,101,140,.10),transparent 60%),#edf6f8')+';background-attachment:fixed;color:var(--text-primary)';
-    const asideStyle='width:'+(collapsed?'74px':'248px')+';flex-shrink:0;background:linear-gradient(180deg,#023859,#011C40);color:#b3d6de;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;transition:width .18s ease';
+    const asideStyle='width:'+(collapsed?'74px':'248px')+';flex-shrink:0;background:var(--sb-bg);color:var(--sb-txt);box-shadow:var(--sb-sombra);z-index:2;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;transition:width .18s ease';
     const brandRowStyle=collapsed?'padding:16px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:8px':'padding:16px 20px 12px;display:flex;align-items:center;gap:11px';
-    const collapseBtnStyle='background:#04315a;color:#b3d6de;border:none;border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0'+(collapsed?'':';margin-left:auto');
+    const collapseBtnStyle='background:var(--sb-btn);color:var(--sb-txt);border:none;border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0'+(collapsed?'':';margin-left:auto');
     const collapseIcon=collapsed?'M9 6l6 6-6 6':'M15 6l-6 6 6 6';
-    const themeBtnStyle=collapsed?'width:100%;display:flex;align-items:center;justify-content:center;background:#04315a;color:#b3d6de;border:none;border-radius:9px;padding:9px;cursor:pointer':'width:100%;display:flex;align-items:center;gap:8px;background:#04315a;color:#b3d6de;border:none;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:600;cursor:pointer';
+    const themeBtnStyle=collapsed?'width:100%;display:flex;align-items:center;justify-content:center;background:var(--sb-btn);color:var(--sb-txt);border:none;border-radius:9px;padding:9px;cursor:pointer':'width:100%;display:flex;align-items:center;gap:8px;background:var(--sb-btn);color:var(--sb-txt);border:none;border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:600;cursor:pointer';
     const themeIcon=dark?'M12 3v1 M12 20v1 M5.6 5.6l.7.7 M17.7 17.7l.7.7 M3 12h1 M20 12h1 M5.6 18.4l.7-.7 M17.7 6.3l.7-.7 M12 8a4 4 0 100 8 4 4 0 000-8z':'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z';
     const themeLabel=dark?'Modo claro':'Modo escuro';
     const heroSub=(n=>n+(n===1?' pedido hoje · ':' pedidos hoje · '))(s.orders.filter(o=>o.today).length)+brl(totalReceber)+' a receber · '+pendingDel.length+' entrega(s) pendente(s)';
