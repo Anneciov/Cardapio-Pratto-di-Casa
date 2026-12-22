@@ -10148,7 +10148,7 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
     const dCurto=(v)=>v>=1000?'R$ '+(v/1000).toFixed(1).replace('.',',')+'k':'R$ '+Math.round(v);
     const dPct=(a,b)=>b>0?Math.round(a/b*100):0;
     const dSoma=(arr)=>arr.reduce((a,o)=>a+o.total,0);
-    const dRing=(p,cor)=>'background:conic-gradient('+cor+' 0 '+p+'%,var(--hr-trilho) 0);box-shadow:0 0 30px -8px '+cor;
+    const dRing=(p,cor)=>'background:conic-gradient(color-mix(in srgb,'+cor+' var(--hr-arco),transparent) 0 '+p+'%,var(--hr-trilho) 0);box-shadow:0 0 30px -8px color-mix(in srgb,'+cor+' var(--hr-brilho),transparent)';
     const dSemNome=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
     const dDiaSem=(iso)=>dSemNome[new Date(iso+'T12:00:00Z').getUTCDay()];
     const dVar=(a,b)=>b>0?Math.round((a-b)/b*100):null;
@@ -10352,7 +10352,7 @@ const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo'
       '--hr-bg:'+(dark?'radial-gradient(130% 150% at 0% 0%,#064a73 0%,#022a4d 42%,#011a33 100%)':'radial-gradient(130% 150% at 0% 0%,#ffffff 0%,#f3fafc 55%,#e8f4f8 100%)')+';--hr-borda:'+(dark?'rgba(84,172,191,.25)':'#d3e6ed')+';--hr-sombra:'+(dark?'0 30px 60px -32px rgba(1,22,47,.95)':'0 24px 50px -30px rgba(1,40,70,.35)')+';'+
       '--hr-txt:'+(dark?'#e4f4f7':'#0b2a3d')+';--hr-forte:'+(dark?'#ffffff':'#0b2a3d')+';--hr-sub:'+(dark?'#c7dde6':'#3d6475')+';--hr-mut:'+(dark?'#9cc3cf':'#5e7e8c')+';--hr-mut2:'+(dark?'#a9c9d4':'#5e7e8c')+';--hr-mut3:'+(dark?'#7fa9b7':'#6b8b99')+';'+
       '--hr-lbl:'+(dark?'#8fd3df':'#1d6f86')+';--hr-lbl2:'+(dark?'#cfe6ec':'#2f5568')+';--hr-sep:'+(dark?'#5f8ea0':'#9bb8c4')+';--hr-blob:'+(dark?'.32':'.10')+';'+
-      '--hr-anel:'+(dark?'radial-gradient(circle at 50% 35%,#04335a,#011c38)':'radial-gradient(circle at 50% 35%,#ffffff,#eef6f9)')+';--hr-trilho:'+(dark?'rgba(255,255,255,.08)':'rgba(1,40,70,.08)')+';'+
+      '--hr-anel:'+(dark?'radial-gradient(circle at 50% 35%,#04335a,#011c38)':'radial-gradient(circle at 50% 35%,#ffffff,#eef6f9)')+';--hr-arco:'+(dark?'100%':'55%')+';--hr-brilho:'+(dark?'100%':'35%')+';--hr-trilho:'+(dark?'rgba(255,255,255,.08)':'rgba(1,40,70,.08)')+';'+
       '--hr-mini:'+(dark?'rgba(255,255,255,.045)':'rgba(255,255,255,.85)')+';--hr-mini-borda:'+(dark?'rgba(167,235,242,.13)':'#d6e8ee')+';--hr-band:'+(dark?'rgba(0,0,0,.18)':'rgba(255,255,255,.7)')+';--hr-band-borda:'+(dark?'rgba(167,235,242,.09)':'#d6e8ee')+';'+
       '--hr-btn2:'+(dark?'rgba(255,255,255,.08)':'#ffffff')+';--hr-btn2-borda:'+(dark?'rgba(255,255,255,.22)':'#c9dde5')+';--hr-chip:'+(dark?'#5eead4':'#0f766e')+';--hr-chip-borda:'+(dark?'rgba(94,234,212,.35)':'rgba(15,118,110,.35)')+';'+
       '--hr-verde:'+(dark?'#4ade80':'#15803d')+';--hr-verde2:'+(dark?'#22c55e':'#16a34a')+';--hr-amarelo:'+(dark?'#fbbf24':'#b45309')+';--hr-laranja:'+(dark?'#fb923c':'#c2410c')+';--hr-laranja2:'+(dark?'#f97316':'#ea580c')+';'+
