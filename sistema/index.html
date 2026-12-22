@@ -20,7 +20,8 @@ button:active{transform:scale(.95)}
 button:hover{filter:brightness(1.06)}
 input,select{transition:box-shadow .15s ease}
 aside nav>div{transition:background-color .15s ease,transform .15s ease}
-aside nav>div:hover{background:var(--sb-hover)!important;transform:scale(1.03)}
+aside nav>div:hover{transform:scale(1.03)}
+aside nav>div:not([style*="gradient"]):hover{background:var(--sb-hover)!important}
 .hc{transition:transform .18s ease,box-shadow .18s ease}
 .hc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
 @keyframes skelPulse{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}
