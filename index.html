@@ -544,7 +544,9 @@
 <script src="https://cdn.jsdelivr.net/npm/motion@14.0.0/dist/motion.js" integrity="sha384-iRo3gRrhwD2dn+29qj2j9vUQCrD/MuD7J9d9bu+wslL4I2KswbiilPL8WV8Y/N/D" crossorigin="anonymous"></script>
 <script>
 // Cardápio do dia, publicado pelo sistema do restaurante (Supabase Storage, leitura pública).
-const DADOS_URL = 'https://avqytrvpmomtxehjzosq.supabase.co/storage/v1/object/public/cardapio/cardapio-hoje.json';
+// só o endereço oficial usa o banco real; homologação e testes usam o banco de teste
+const PDC_SB = location.hostname === 'cardapio-pratto-di-casa.vercel.app' ? 'https://avqytrvpmomtxehjzosq.supabase.co' : 'https://esnwhdvqkndnqloebmqb.supabase.co';
+const DADOS_URL = PDC_SB + '/storage/v1/object/public/cardapio/cardapio-hoje.json';
 const PIX_CNPJ = '47.765.501/0001-22'; // chave PIX do restaurante
 const WHATSAPP_CARDAPIO = '(11) 4446-6132'; // telefone dos pedidos (vale mesmo que o cardápio publicado traga outro)
 const PADRAO = { // usado se ainda não houver cardápio publicado (cardápio original)
@@ -869,7 +871,7 @@ const focarEndereco = () => { const f = endFaltando()[0] || 'num'; const e = doc
 // ── nome do cliente, pagamento e taxa de entrega (por região, definida no sistema) ──
 const NOME_KEY = 'pdc_nome_cliente';
 const nomeCli = () => { const e = document.getElementById('ped-nome'); return e ? e.value.trim() : ''; };
-const TEL_KEY = 'pdc_tel_cliente', PEDIDO_URL = 'https://avqytrvpmomtxehjzosq.supabase.co/functions/v1/pedido-site';
+const TEL_KEY = 'pdc_tel_cliente', PEDIDO_URL = PDC_SB + '/functions/v1/pedido-site';
 const telCli = () => { const e = document.getElementById('ped-tel'); return e ? e.value.replace(/\D/g, '') : ''; };
 const mascaraTel = (v) => { const d = String(v).replace(/\D/g, '').slice(0, 11); return d.length <= 2 ? d : d.length <= 6 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d.length <= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; };
 const RESTAURANTE = { lat: -23.3558064, lon: -46.8782986 }; // R. Alexandrino Pinto da Silva, 262 - Centro, Cajamar

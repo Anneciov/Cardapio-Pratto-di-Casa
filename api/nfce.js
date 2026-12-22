@@ -5,9 +5,12 @@ const crypto = require('crypto');
 const N = require('./_lib/nfce');
 const { URLS, NS_NFE, so, tag, pegar, bloco } = N;
 
-const SB_URL = 'https://avqytrvpmomtxehjzosq.supabase.co';
-const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF2cXl0cnZwbW9tdHhlaGp6b3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwODc5NDksImV4cCI6MjEwOTY2Mzk0OX0.sxmO80BnQ4zrK3lqtR36NUUqukRfszLrbep0_lboBZw';
+// Produção usa o banco real; previews da Vercel (homologação) usam o banco de teste.
+const PRODUCAO = process.env.VERCEL_ENV === 'production';
+const SB_URL = PRODUCAO ? 'https://avqytrvpmomtxehjzosq.supabase.co' : 'https://esnwhdvqkndnqloebmqb.supabase.co';
+const SB_ANON = PRODUCAO ? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF2cXl0cnZwbW9tdHhlaGp6b3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwODc5NDksImV4cCI6MjEwOTY2Mzk0OX0.sxmO80BnQ4zrK3lqtR36NUUqukRfszLrbep0_lboBZw' : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzbndoZHZxa25kbnFsb2VibXFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5MjMwNzIsImV4cCI6MjExMzQ5OTA3Mn0.eTN8UBQxU4IPXEZYLdEfFsALOeFBOZFYbTM9_IbNQRU';
 const SITE = 'https://cardapio-pratto-di-casa.vercel.app';
+const origemOk = (o) => PRODUCAO ? o === SITE : (o === SITE || /^https:\/\/cardapio-pratto-di-casa-[a-z0-9-]+\.vercel\.app$/.test(o));
 const EMIT_PADRAO = { cnpj: '47765501000122', xNome: 'MEDEIROS RESTAURANTE E BUFFET LTDA', xFant: 'Pratto di Casa', cMun: '3509205', xMun: 'Cajamar', crt: '1' };
 
 // ── Banco (sempre com o login de quem pediu: as regras do Supabase valem aqui também) ──
@@ -232,7 +235,7 @@ module.exports = async (req, res) => {
   const enviar = (status, corpo) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(corpo)); };
   try {
     if (req.method !== 'POST') return enviar(405, { error: 'Use POST' });
-    if (req.headers.origin && req.headers.origin !== SITE) return enviar(403, { error: 'Origem não permitida' });
+    if (req.headers.origin && !origemOk(req.headers.origin)) return enviar(403, { error: 'Origem não permitida' });
     if (String(process.env.NFCE_CHAVE || '').length < 32) return enviar(503, { error: 'A Nota Fiscal online ainda não foi ativada na Vercel (falta NFCE_CHAVE).', inativa: true });
     const token = String(req.headers.authorization || '').replace(/^Bearer /, '');
     if (!token) return enviar(401, { error: 'Faça login no sistema.' });

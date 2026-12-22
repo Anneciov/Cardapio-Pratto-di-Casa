@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/icones/sistema-apple-180.png">
 <script>addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pdcBip=e;});if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sistema-sw.js',{scope:'/sistema'}).catch(function(){});});}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://esm.sh https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.whatsapp.net https://*.supabase.co https://cardapio-pratto-di-casa.vercel.app; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh https://unpkg.com http://127.0.0.1:3335; base-uri 'self'; form-action 'self'; frame-src https://cardapio-pratto-di-casa.vercel.app;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://esm.sh https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.whatsapp.net https://*.supabase.co https://cardapio-pratto-di-casa.vercel.app; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh https://unpkg.com http://127.0.0.1:3335; base-uri 'self'; form-action 'self'; frame-src 'self' https://cardapio-pratto-di-casa.vercel.app;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>x-dc{display:none!important}</style>
 
@@ -4757,17 +4757,20 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 </template></x-dc>
 <script type="text/x-dc" data-dc-script="">
 
-const SUPABASE_URL = 'https://avqytrvpmomtxehjzosq.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF2cXl0cnZwbW9tdHhlaGp6b3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwODc5NDksImV4cCI6MjEwOTY2Mzk0OX0.sxmO80BnQ4zrK3lqtR36NUUqukRfszLrbep0_lboBZw';
+// Ambiente: só o endereço oficial usa o banco real; qualquer outro (homologação, testes) usa o banco de teste.
+const PDC_PRODUCAO = location.hostname === 'cardapio-pratto-di-casa.vercel.app';
+const SUPABASE_URL = PDC_PRODUCAO ? 'https://avqytrvpmomtxehjzosq.supabase.co' : 'https://esnwhdvqkndnqloebmqb.supabase.co';
+const SUPABASE_ANON_KEY = PDC_PRODUCAO ? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF2cXl0cnZwbW9tdHhlaGp6b3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwODc5NDksImV4cCI6MjEwOTY2Mzk0OX0.sxmO80BnQ4zrK3lqtR36NUUqukRfszLrbep0_lboBZw' : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVzbndoZHZxa25kbnFsb2VibXFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5MjMwNzIsImV4cCI6MjExMzQ5OTA3Mn0.eTN8UBQxU4IPXEZYLdEfFsALOeFBOZFYbTM9_IbNQRU';
+if (!PDC_PRODUCAO) document.addEventListener('DOMContentLoaded', () => { const f = document.createElement('div'); f.id = 'pdc-homolog'; f.textContent = 'HOMOLOGAÇÃO · banco de teste, nada aqui mexe nos dados reais'; f.setAttribute('role','status'); f.style.cssText = 'position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:2147483000;background:#e8a03c;color:#1d1200;font:700 11px/1 \'Space Mono\',monospace;letter-spacing:.6px;padding:5px 14px;border-radius:0 0 10px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none'; document.body.appendChild(f); document.title = '[HOMOLOGAÇÃO] ' + document.title; });
 let sb = null;
 const sbReady = import('https://esm.sh/@supabase/supabase-js@2').then(function(m){
   sb = m.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }).catch(function(e){ console.error('[supabase] falha ao carregar biblioteca', e); });
 
-const WA_FN_URL = 'https://avqytrvpmomtxehjzosq.supabase.co/functions/v1/rest-pedidos-whatsapp';
+const WA_FN_URL = SUPABASE_URL + '/functions/v1/rest-pedidos-whatsapp';
 const WA_ANON_KEY = SUPABASE_ANON_KEY;
 const WA_EVO_FN_URL = SUPABASE_URL + '/functions/v1/wa-evolution';
-const WA_LOCAL_URL = 'http://127.0.0.1:3335'; // programa do WhatsApp no computador do restaurante (whatsapp-local/INICIAR.bat) // WhatsApp do restaurante (QR Code / Evolution API)
+const WA_LOCAL_URL = PDC_PRODUCAO ? 'http://127.0.0.1:3335' : 'http://127.0.0.1:9'; // em homologação nunca fala com o WhatsApp de verdade // programa do WhatsApp no computador do restaurante (whatsapp-local/INICIAR.bat) // WhatsApp do restaurante (QR Code / Evolution API)
 
 // Fotos reais dos ingredientes (recortes 288px) — Wikimedia Commons, domínio público / CC0:
 //   arroz: https://commons.wikimedia.org/wiki/File:Steamed_rice_in_bowl_01.jpg (cc0)
@@ -4785,7 +4788,7 @@ const WA_LOCAL_URL = 'http://127.0.0.1:3335'; // programa do WhatsApp no computa
 //   farofa: https://commons.wikimedia.org/wiki/File:Farinha_de_mandioca.jpg (cc0)
 //   empanado: https://commons.wikimedia.org/wiki/File:Fried-Chicken-Set.jpg (cc0)
 // Página do cardápio para o cliente (publicada na internet). Vazio = ainda não publicada.
-const CARDAPIO_LINK = 'https://cardapio-pratto-di-casa.vercel.app'; // repositório GitHub Anneciov/Cardapio-Pratto-di-Casa, publicado na Vercel
+const CARDAPIO_LINK = PDC_PRODUCAO ? 'https://cardapio-pratto-di-casa.vercel.app' : location.origin; // repositório GitHub Anneciov/Cardapio-Pratto-di-Casa, publicado na Vercel
 
 // Fotos ilustrativas dos pratos (geradas por IA), publicadas junto com a página do cliente; a foto enviada pelo restaurante tem prioridade.
 const FOTOS_PRATOS = [[/feijoada/,'feijoada'],[/rabada/,'rabada'],[/virado/,'virado'],[/dobradinha|dobrada|bucho/,'dobradinha'],[/parmegiana|parmigiana/,'parmegiana'],
