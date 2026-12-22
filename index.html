@@ -1128,7 +1128,7 @@ let FECHADO = false;
 function aplicarStatus(d) {
   FECHADO = !!d && d.aberto === false; document.body.classList.toggle('loja-fechada', FECHADO);
   let f = document.getElementById('faixa-fechado');
-  if (!f) { document.body.insertAdjacentHTML('beforeend', '<div class="faixa-fechado" id="faixa-fechado" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><div><b>Estamos fechados</b><span>No momento não estamos recebendo pedidos. Volte mais tarde!</span></div></div>'); f = document.getElementById('faixa-fechado'); }
+  if (!f) { document.body.insertAdjacentHTML('beforeend', '<div class="faixa-fechado" id="faixa-fechado" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><div><b>Estamos fechados</b><span>No momento não estamos recebendo pedidos. Atendimento das 10h às 13h30.</span></div></div>'); f = document.getElementById('faixa-fechado'); }
   f.hidden = !FECHADO;
   if (FECHADO) { const p = document.getElementById('ped'); if (p && !p.hidden) { fecharPedido(); avisoFechado(); } }
 }
@@ -1136,7 +1136,7 @@ function avisoFechado() {
   let a = document.getElementById('fechado-aviso');
   if (!a) { document.body.insertAdjacentHTML('beforeend', `<div class="fechado-aviso" id="fechado-aviso" hidden><div class="fechado-cx" role="alertdialog" aria-modal="true" aria-labelledby="fc-tit" aria-describedby="fc-txt">
       <div class="fc-ico">${SVG('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>')}</div>
-      <h3 id="fc-tit">Estamos fechados</h3><p id="fc-txt">No momento o restaurante não está recebendo pedidos. Volte mais tarde, vamos adorar te atender!</p>
+      <h3 id="fc-tit">Estamos fechados</h3><p id="fc-txt">No momento o restaurante não está recebendo pedidos. Atendimento das 10h às 13h30, vamos adorar te atender!</p>
       <button type="button" data-fcok>Entendi</button></div></div>`);
     a = document.getElementById('fechado-aviso');
     a.addEventListener('click', (e) => { if (e.target === a || e.target.closest('[data-fcok]')) a.hidden = true; });
