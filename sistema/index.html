@@ -9372,7 +9372,25 @@ class Component extends DCLogic {
     const sim=el('button','min-height:44px;padding:0 18px;border-radius:11px;border:none;background:#e8833a;color:#fff;font:700 14px inherit;cursor:pointer;box-shadow:0 8px 20px -8px rgba(232,131,58,.8)','');
     no.type=sim.type='button'; bts.append(no,sim);
     let novo=null;
-    const atualiza=()=>{ const c=todos.find(x=>x.id===sel); sim.disabled=!(c||novo); sim.style.opacity=sim.disabled?'.45':'1'; sim.style.cursor=sim.disabled?'not-allowed':'pointer';
+    // quem fez o pedido: se for de uma empresa, o cadastro novo já sugere "funcionário dessa empresa"
+    const empresas=todos.filter(c=>c.type==='Empresa');
+    const quemPed=todos.find(x=>x.id===sel)||null;
+    const empPed=quemPed?(quemPed.type==='Empresa'?quemPed:(quemPed.company?empresas.find(e=>e.name===quemPed.company)||null:null)):null;
+    let nvTipo=empPed?'func':'pf', nvEmp=empPed?empPed.id:(empresas[0]?empresas[0].id:''), nvQuem='Empresa';
+    const extra=el('div','display:none;margin-top:10px;border:1px solid var(--border-soft);border-radius:12px;padding:12px;background:var(--bg-page)');
+    const desenhaExtra=()=>{ extra.innerHTML=''; if(!novo){ extra.style.display='none'; return; } extra.style.display='block';
+      extra.append(el('div','font-size:12px;font-weight:600;color:#9a9084;margin-bottom:8px','Cadastrar "'+novo.nome+'" como'));
+      const seg=el('div','display:flex;gap:6px;margin-bottom:10px');
+      [['pf','Cliente avulso'],['func','Funcionário de empresa']].forEach(([v,r])=>{ const on=nvTipo===v; const b=el('button','flex:1;min-height:38px;border-radius:10px;border:1px solid '+(on?'#e8833a':'var(--border-input)')+';background:'+(on?'rgba(232,131,58,.14)':'none')+';color:'+(on?'#e8833a':'var(--text-primary)')+';font:600 13px inherit;cursor:pointer',r);
+        b.type='button'; b.setAttribute('aria-pressed',on?'true':'false'); b.disabled=v==='func'&&!empresas.length; if(b.disabled) b.style.opacity='.45'; b.onclick=()=>{ nvTipo=v; desenhaExtra(); atualiza(); }; seg.append(b); });
+      extra.append(seg);
+      if(nvTipo==='func'){ const sty='width:100%;box-sizing:border-box;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--border-input);background:var(--bg-card);color:var(--text-primary);font:14px inherit';
+        const l1=el('label','display:block;font-size:12px;font-weight:600;color:#9a9084;margin-bottom:4px','Empresa'); const s1=el('select',sty); s1.id='pdc-cred-emp'; l1.htmlFor=s1.id;
+        empresas.forEach(e=>{ const op=el('option','',e.name); op.value=e.id; if(e.id===nvEmp) op.selected=true; s1.append(op); }); s1.onchange=()=>{ nvEmp=s1.value; atualiza(); };
+        const l2=el('label','display:block;font-size:12px;font-weight:600;color:#9a9084;margin:10px 0 4px','Quem paga'); const s2=el('select',sty); s2.id='pdc-cred-quem'; l2.htmlFor=s2.id;
+        [['Empresa','A empresa (vai na conta da empresa)'],['Funcionario','O próprio funcionário']].forEach(([v,r])=>{ const op=el('option','',r); op.value=v; if(v===nvQuem) op.selected=true; s2.append(op); }); s2.onchange=()=>{ nvQuem=s2.value; };
+        extra.append(l1,s1,l2,s2); } };
+    const atualiza=()=>{ const c=todos.find(x=>x.id===sel); sim.disabled=!(c||(novo&&(nvTipo!=='func'||nvEmp))); sim.style.opacity=sim.disabled?'.45':'1'; sim.style.cursor=sim.disabled?'not-allowed':'pointer';
       sim.textContent=c?'Lançar na conta de '+String(c.name).split(' ')[0]:(novo?'Cadastrar e lançar':'Escolha o cliente'); };
     const desenha=()=>{ const t=norm(q.value), d=dig(q.value); lista.innerHTML='';
       let L=todos.filter(c=>!t||norm(c.name).includes(t)||(d.length>=4&&dig(c.phone).includes(d)));
@@ -9384,20 +9402,21 @@ class Component extends DCLogic {
         const tx=el('div','flex:1;min-width:0'); tx.append(el('div','font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',c.name||'—'));
         const sub=[c.type==='Empresa'?'Empresa':(c.company||''), c.phone||''].filter(Boolean).join(' · '); if(sub) tx.append(el('div','font-size:12px;color:#9a9084;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',sub));
         b.append(ck,tx); if(c.balance>0) b.append(el('span','font-family:\'Space Mono\',monospace;font-size:12px;color:#e8833a;white-space:nowrap','deve '+this.brl(c.balance)));
-        b.onclick=()=>{ sel=c.id; novo=null; desenha(); }; lista.append(b); });
+        b.onclick=()=>{ sel=c.id; novo=null; desenha(); desenhaExtra(); }; lista.append(b); });
       const nm=String(q.value||'').trim();
       if(/[a-z]/.test(norm(nm))&&!todos.some(c=>norm(c.name)===norm(nm))){
         const on=!!novo; const b=el('button','width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:none;background:'+(on?'rgba(232,131,58,.14)':'none')+';color:#e8833a;font:600 14px inherit;text-align:left;cursor:pointer');
         b.type='button'; b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20a7 7 0 0112.5-4.3 M10 11a4 4 0 100-8 4 4 0 000 8z M19 14v6 M16 17h6"/></svg>';
-        b.append(el('span','',(on?'✓ ':'')+'Cadastrar "'+nm+'" como cliente novo'));
-        b.onclick=()=>{ novo={nome:nm,tel:telPed}; sel=null; desenha(); }; lista.append(b); }
+        b.append(el('span','',(on?'✓ ':'')+'Cadastrar "'+nm+'" (cliente novo ou funcionário)'));
+        b.onclick=()=>{ novo={nome:nm,tel:telPed}; sel=null; desenha(); desenhaExtra(); }; lista.append(b); }
       if(!lista.children.length) lista.append(el('div','padding:14px;font-size:13px;color:#9a9084','Digite o nome do cliente.'));
       atualiza(); };
-    q.addEventListener('input',()=>{ novo=null; desenha(); });
-    cx.append(topo,res,lb,q,lista,bts); fundo.append(cx);
+    q.addEventListener('input',()=>{ novo=null; desenha(); desenhaExtra(); });
+    const dica=empPed&&quemPed&&quemPed.type!=='Empresa'?el('div','font-size:12.5px;color:#9a9084;margin:-6px 0 12px;line-height:1.4','Pedido feito por '+quemPed.name+' ('+empPed.name+'). Se for para outra pessoa, digite o nome dela: dá para escolher um funcionário ou cadastrar um novo na empresa.'):null;
+    cx.append(topo,res); if(dica) cx.append(dica); cx.append(lb,q,lista,extra,bts); fundo.append(cx);
     if(!document.getElementById('pdc-conf-css')){ const st=el('style'); st.id='pdc-conf-css'; st.textContent='@keyframes pdcConfIn{from{opacity:0}}#pdc-conf button:focus-visible{outline:2px solid #54acbf;outline-offset:2px}@media (prefers-reduced-motion:reduce){#pdc-conf{animation:none!important}}'; document.head.append(st); }
     const sai=(v)=>{ document.removeEventListener('keydown',tecla,true); fundo.remove(); fim(v); };
-    const ok=()=>{ if(sim.disabled) return; sai(sel?{id:sel}:{nome:novo.nome,tel:novo.tel}); };
+    const ok=()=>{ if(sim.disabled) return; sai(sel?{id:sel}:(nvTipo==='func'?{nome:novo.nome,tel:null,func:true,empId:nvEmp,quem:nvQuem}:{nome:novo.nome,tel:novo.tel})); };
     const tecla=(e)=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); sai(null); } else if(e.key==='Enter'&&e.target===q){ e.preventDefault(); ok(); } };
     no.onclick=()=>sai(null); sim.onclick=ok; fundo.addEventListener('click',(e)=>{ if(e.target===fundo) sai(null); });
     desenha(); document.addEventListener('keydown',tecla,true); (document.querySelector('div[data-theme]')||document.body).append(fundo); setTimeout(()=>{ q.focus(); q.select(); },30); });
@@ -9405,10 +9424,18 @@ class Component extends DCLogic {
     const total=Number(o.total)||0, ref=o.id||'';
     const itens=(o.itensDet&&o.itensDet.length?o.itensDet.map(i=>i.q+'x '+i.d).join(', '):(o.items&&o.items!=='—'?o.items:''));
     let cid=r.id||null, nome=r.nome||'';
-    if(this._demo){ const c=(this.state.clients||[]).find(x=>x.id===cid); this.setState(s=>({ pedidoDetalhe:null, orders:(s.orders||[]).map(x=>x.dbId===o.dbId?{...x,payment:'crediario',clientId:cid||x.clientId}:x) })); this.showToast('Pedido '+ref+' lançado no crediário de '+(c?c.name:nome)+'.'); return; }
-    if(!cid){ const { data, error } = await sb.from('rest_clientes').insert({ nome, tipo_cliente:'PF', telefone:r.tel||null }).select('id').single();
+    const empF=r.func?(this.state.clients||[]).find(x=>x.id===r.empId&&x.type==='Empresa'):null;
+    if(r.func&&!empF){ this.showToast('Escolha a empresa do funcionário.'); return; }
+    const novoCli=(id)=>r.func?{id,name:nome,type:'Funcionario',company:empF.name,payer:r.quem,email:'',phone:'',balance:0}:{id,name:nome,type:'PF',company:'',payer:'Funcionario',email:'',phone:r.tel||'',balance:0};
+    const quemNovo=' ('+(r.func?'funcionário da '+empF.name+(r.quem==='Empresa'?', conta da empresa':''):'cliente novo')+')';
+    if(this._demo){ let c=(this.state.clients||[]).find(x=>x.id===cid); if(!cid){ cid='n'+Date.now(); c=novoCli(cid); }
+      const kp=this._contaCred(c)||{}; const quem=(kp.quem&&kp.quem.id)||cid;
+      this.setState(s=>({ pedidoDetalhe:null, clients:(s.clients||[]).some(x=>x.id===cid)?s.clients.map(x=>x.id===quem?{...x,balance:(Number(x.balance)||0)+total}:x):[...s.clients.map(x=>x.id===quem?{...x,balance:(Number(x.balance)||0)+total}:x),{...c,balance:quem===cid?total:0}], orders:(s.orders||[]).map(x=>x.dbId===o.dbId?{...x,payment:'crediario',clientId:kp.cliente_id||cid,empresaId:kp.empresa_id||null}:x) }));
+      this.showToast('Pedido '+ref+' lançado no crediário de '+c.name+(r.id?'':quemNovo)+'.'); return; }
+    if(!cid){ const ins=r.func?{ nome, tipo_cliente:'Funcionario', empresa_id:empF.id, quem_paga:r.quem }:{ nome, tipo_cliente:'PF', telefone:r.tel||null };
+      const { data, error } = await sb.from('rest_clientes').insert(ins).select('id').single();
       if(error){ this.showToast('Erro ao cadastrar o cliente: '+error.message); return; } cid=data.id; }
-    const c=(this.state.clients||[]).find(x=>x.id===cid); const isEmp=!!(c&&c.type==='Empresa'); if(c) nome=c.name; const kp=c?this._contaCred(c):{cliente_id:cid,empresa_id:null,quem:null};
+    const c=(this.state.clients||[]).find(x=>x.id===cid)||(r.id?null:novoCli(cid)); const isEmp=!!(c&&c.type==='Empresa'); if(c) nome=c.name; const kp=c?this._contaCred(c):{cliente_id:cid,empresa_id:null,quem:null};
     const { error } = await sb.from('rest_pedidos').update({ forma_pagamento:'crediario', cliente_id:kp.cliente_id, empresa_id:kp.empresa_id }).eq('id', o.dbId);
     if(error){ this.showToast('Erro: '+error.message); return; }
     await this.addClientBalance(kp.quem?kp.quem.id:cid, total);
@@ -9575,7 +9602,7 @@ class Component extends DCLogic {
       style:'display:flex;align-items:center;gap:11px;padding:'+(collapsed?'11px 0':'10px 14px')+';justify-content:'+(collapsed?'center':'flex-start')+';border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;color:var(--sb-txt);background:transparent;margin-top:6px;border-top:1px solid var(--sb-borda)' });
 
 const FLOW={aberto:['Em aberto','fbeee0;color:#c07b1e'],em_preparo:['Em preparo','fde6d3;color:#b5701e'],pronto:['Pronto','e3f3e9;color:#2f8f57'],aguardando_motoboy:['Aguardando motoboy','fdf2dc;color:#a9791a'],em_rota:['Em rota','e7eef7;color:#26658C'],entregue:['Entregue','eef1ec;color:#3f7d5c']};
-    const mkOrderRow0=(o)=>{ const flow=o.status==='entregue'?'entregue':(o.motoboyId?'em_rota':(o.pronto?'pronto':(o.prepIni?'em_preparo':'aberto'))); const fl=FLOW[flow]||FLOW.aberto; return {id:o.id,date:o.date,clientName:o.waClient||(this.clientName(o.clientId)!=='—'?this.clientName(o.clientId):this.clientName(o.empresaId)),items:o.items,totalFmt:brl(o.total),paymentLabel:this.payLabel(o.payment),payStyle:this.payStyle(o.payment),statusLabel:o.motoboyId?(fl[0]+' · '+o.motoboyName):fl[0],statusStyle:'display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#'+fl[1],isOpen:flow==='aberto'||flow==='em_preparo',isReady:flow==='pronto',onDone:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.concludeOrder(o.dbId); },onDispatch:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({pedidoDetalhe:null}); this.openDispatchModal(o.dbId); },onPrint:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.openPrint(o); },credBt:o.payment!=='crediario',podeCred:o.payment!=='crediario',onCred:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.passarCrediario(o); },podeExcluir:ehAdmin,onDelete:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.excluirPedido(o); },onOpen:()=>this.setState({pedidoDetalhe:o.dbId}),...(()=>{ const itensLista=(o.items&&o.items!=='—'?o.items.split(/, (?=\d+x )/):[]).map(x=>{ const m=/^(\d+)x (.*)$/.exec(x.trim()); return m?{qtd:m[1],desc:m[2]}:{qtd:'1',desc:x.trim()}; }); const n=itensLista.reduce((a,i)=>a+(Number(i.qtd)||0),0); return { itensLista, semItens:itensLista.length===0, qtdItensLabel:n===0?'sem itens':(n===1?'1 item':n+' itens') }; })()}; };
+    const mkOrderRow0=(o)=>{ const flow=o.status==='entregue'?'entregue':(o.motoboyId?'em_rota':(o.pronto?'pronto':(o.prepIni?'em_preparo':'aberto'))); const fl=FLOW[flow]||FLOW.aberto; return {id:o.id,date:o.date,clientName:(o.payment==='crediario'&&this.clientName(o.clientId)!=='—'?this.clientName(o.clientId):'')||o.waClient||(this.clientName(o.clientId)!=='—'?this.clientName(o.clientId):this.clientName(o.empresaId)),items:o.items,totalFmt:brl(o.total),paymentLabel:this.payLabel(o.payment),payStyle:this.payStyle(o.payment),statusLabel:o.motoboyId?(fl[0]+' · '+o.motoboyName):fl[0],statusStyle:'display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:#'+fl[1],isOpen:flow==='aberto'||flow==='em_preparo',isReady:flow==='pronto',onDone:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.concludeOrder(o.dbId); },onDispatch:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({pedidoDetalhe:null}); this.openDispatchModal(o.dbId); },onPrint:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.openPrint(o); },credBt:o.payment!=='crediario',podeCred:o.payment!=='crediario',onCred:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.passarCrediario(o); },podeExcluir:ehAdmin,onDelete:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.excluirPedido(o); },onOpen:()=>this.setState({pedidoDetalhe:o.dbId}),...(()=>{ const itensLista=(o.items&&o.items!=='—'?o.items.split(/, (?=\d+x )/):[]).map(x=>{ const m=/^(\d+)x (.*)$/.exec(x.trim()); return m?{qtd:m[1],desc:m[2]}:{qtd:'1',desc:x.trim()}; }); const n=itensLista.reduce((a,i)=>a+(Number(i.qtd)||0),0); return { itensLista, semItens:itensLista.length===0, qtdItensLabel:n===0?'sem itens':(n===1?'1 item':n+' itens') }; })()}; };
     // Pedidos: hora, origem (Online / WhatsApp / Balcão) e detalhes do cliente para a lista e o modal
     const ORIG={site:['Online','background:rgba(255,122,26,.16);color:#ffa94d'],whatsapp:['WhatsApp','background:rgba(37,211,102,.16);color:#4ade80'],balcao:['Balcão','background:rgba(84,172,191,.16);color:#7fd0df']};
     const mkOrderRow=(o)=>{ const r=mkOrderRow0(o); const cr=o.criado?new Date(o.criado):null; const hora=cr&&!isNaN(cr)?cr.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''; const og=ORIG[o.origem]||null;
